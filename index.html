@@ -24,9 +24,7 @@
       --cream-muted: #7C6870;
       --accent-gold: #E5B263;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       min-height: 100vh;
       background:
@@ -43,7 +41,7 @@
       position: relative;
     }
 
-    /* Ambient Floating Hearts */
+    /* Ambient Floating Hearts & Polaroid Photos */
     .ambient-hearts {
       position: fixed;
       inset: 0;
@@ -54,7 +52,7 @@
     .ambient-hearts span {
       position: absolute;
       bottom: -30px;
-      color: rgba(255, 120, 154, 0.22);
+      color: rgba(255, 120, 154, 0.24);
       font-size: 14px;
       animation: floatHeart linear infinite;
     }
@@ -64,931 +62,320 @@
       85% { opacity: 0.5; }
       100% { transform: translateY(-105vh) scale(1.25); opacity: 0; }
     }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
+    .floating-photo {
+      position: absolute;
+      bottom: -130px;
+      width: var(--size, 74px);
+      padding: 4px 4px 12px;
+      background: rgba(255, 247, 238, 0.92);
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(255, 120, 154, 0.18);
+      opacity: 0;
+      animation: floatPhoto linear infinite;
+      will-change: transform, opacity;
+    }
+    .floating-photo img {
+      display: block;
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 999;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    @keyframes floatPhoto {
+      0% { transform: translateY(0) rotate(var(--rot-start, -6deg)) scale(0.92); opacity: 0; }
+      12% { opacity: 0.65; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-120vh) rotate(var(--rot-end, 8deg)) scale(1); opacity: 0; }
     }
 
-    /* Floating Audio Control */
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+
+    /* Audio Control */
     .audio-pill {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 100;
-      background: rgba(29, 20, 31, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
+      position: fixed; top: 14px; right: 14px; z-index: 100;
+      background: rgba(29, 20, 31, 0.85); backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle); color: var(--text-main);
+      padding: 8px 13px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
     .audio-pill:hover { border-color: var(--pink); }
-    .audio-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--text-muted);
-    }
-    .audio-pill.playing .audio-dot {
-      background: var(--pink);
-      box-shadow: 0 0 8px var(--pink);
-      animation: pulseDot 1.4s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
-    }
+    .audio-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+    .audio-pill.playing .audio-dot { background: var(--pink); box-shadow: 0 0 8px var(--pink); animation: pulseDot 1.4s infinite; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.6; } }
 
     /* Main Card Shell */
     .app-shell {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 470px;
-      min-height: 620px;
+      position: relative; z-index: 2; width: 100%; max-width: 470px; min-height: 620px;
       background: linear-gradient(180deg, rgba(35, 24, 38, 0.96), rgba(22, 15, 25, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 26px;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 120, 154, 0.08);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      overflow: hidden; display: flex; flex-direction: column;
     }
-
-    /* Top Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.07);
-    }
+    .progress-track { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.07); }
     .progress-fill {
-      height: 100%;
-      width: 12%;
-      background: linear-gradient(90deg, #FF789A, #FFB4C8);
-      border-radius: 0 4px 4px 0;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%; width: 12%; background: linear-gradient(90deg, #FF789A, #FFB4C8);
+      border-radius: 0 4px 4px 0; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 0 12px var(--pink-glow);
     }
-
-    .top-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 22px 4px;
-      min-height: 44px;
-    }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px 4px; min-height: 44px; }
     .back-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.2s ease, opacity 0.2s ease;
+      background: none; border: none; color: var(--text-muted); font-family: inherit; font-size: 0.85rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s ease, opacity 0.2s ease;
     }
     .back-btn:hover { color: var(--text-main); }
     .back-btn.hidden { opacity: 0; pointer-events: none; }
+    .step-badge { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 
-    .step-badge {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* Steps Container */
-    .steps-wrap {
-      flex: 1;
-      padding: 12px 24px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .step {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      width: 100%;
-    }
+    /* Steps */
+    .steps-wrap { flex: 1; padding: 12px 24px 32px; display: flex; flex-direction: column; justify-content: center; }
+    .step { display: none; flex-direction: column; align-items: center; text-align: center; width: 100%; }
     .step.active { display: flex; }
-
-    .step.active > * {
-      animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
+    .step.active > * { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
     .step.active > *:nth-child(2) { animation-delay: 0.08s; }
     .step.active > *:nth-child(3) { animation-delay: 0.16s; }
     .step.active > *:nth-child(4) { animation-delay: 0.24s; }
     .step.active > *:nth-child(5) { animation-delay: 0.32s; }
+    @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
 
-    @keyframes rise {
-      from { opacity: 0; translate: 0 18px; }
-      to { opacity: 1; translate: 0 0; }
-    }
+    .hero-illus { width: 175px; height: 145px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; }
+    .mascot-gif { width: 100%; height: 100%; object-fit: contain; border-radius: 16px; }
+    .pass-gif { width: 72px; height: 72px; object-fit: contain; border-radius: 10px; }
+    @keyframes bobSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
-    /* Mascot GIF Wrappers */
-    .hero-illus {
-      width: 175px;
-      height: 145px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .mascot-gif {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 16px;
-    }
-    .pass-gif {
-      width: 72px;
-      height: 72px;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-    @keyframes bobSoft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
-    /* Typography */
     .serif-heading {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1.9rem, 7vw, 2.35rem);
-      line-height: 1.18;
-      color: var(--text-main);
-      margin-bottom: 10px;
+      font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500;
+      font-size: clamp(1.9rem, 7vw, 2.35rem); line-height: 1.18; color: var(--text-main); margin-bottom: 10px;
     }
-    .sub-copy {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      max-width: 350px;
-      line-height: 1.5;
-    }
+    .sub-copy { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px; max-width: 350px; line-height: 1.5; }
     .date-pill-fixed {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 120, 154, 0.13);
-      border: 1px solid rgba(255, 120, 154, 0.35);
-      color: var(--pink-soft);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.74rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 120, 154, 0.13);
+      border: 1px solid rgba(255, 120, 154, 0.35); color: var(--pink-soft);
+      font-family: 'Space Mono', monospace; font-size: 0.74rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
     }
 
-    /* Step 1: Yes / Dodging No Buttons */
-    .btn-row {
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 14px;
-      min-height: 145px;
-      padding-top: 8px;
-      width: 100%;
-    }
+    /* Step 1 Buttons */
+    .btn-row { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 14px; min-height: 145px; padding-top: 8px; width: 100%; }
     .btn-yes {
-      --grow: 1;
-      background: linear-gradient(135deg, #FF7597, #F25C84);
-      color: #1A0E14;
-      border: none;
-      padding: 13px 32px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 24px var(--pink-glow);
-      transform: scale(var(--grow));
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-      z-index: 2;
+      --grow: 1; background: linear-gradient(135deg, #FF7597, #F25C84); color: #1A0E14; border: none;
+      padding: 13px 32px; border-radius: 999px; font-family: inherit; font-size: 0.98rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 8px 24px var(--pink-glow); transform: scale(var(--grow));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease; z-index: 2;
     }
     .btn-yes:hover { box-shadow: 0 10px 30px rgba(255, 117, 151, 0.55); }
-
     .btn-no {
-      background: #2A1E2D;
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 13px 26px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
-      white-space: nowrap;
-      z-index: 3;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      background: #2A1E2D; color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 13px 26px; border-radius: 999px; font-family: inherit; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      white-space: nowrap; z-index: 3; user-select: none; -webkit-tap-highlight-color: transparent;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
 
-    /* YAAS Celebration Step */
     .yaas-text {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 2.5rem;
-      letter-spacing: 0.04em;
-      color: var(--pink);
-      text-shadow: 0 0 24px var(--pink-glow);
-      margin-bottom: 8px;
+      font-weight: 800; font-size: 2.5rem; letter-spacing: 0.04em; color: var(--pink);
+      text-shadow: 0 0 24px var(--pink-glow); margin-bottom: 8px;
       animation: popBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
-    @keyframes popBounce {
-      0% { transform: scale(0.4); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+    @keyframes popBounce { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
     /* Option Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      width: 100%;
-    }
-    .grid-1 {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      width: 100%;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+    .grid-1 { display: flex; flex-direction: column; gap: 11px; width: 100%; }
     .opt-card {
-      background: var(--bg-option);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px 14px;
-      text-align: left;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      position: relative;
-      font-family: inherit;
+      background: var(--bg-option); border: 1px solid var(--border-subtle); border-radius: 16px;
+      padding: 16px 14px; text-align: left; color: var(--text-main); cursor: pointer;
+      transition: all 0.22s ease; display: flex; flex-direction: column; gap: 5px; position: relative; font-family: inherit;
     }
     .opt-card.center { text-align: center; align-items: center; padding: 18px 12px; }
-    .opt-card:hover {
-      background: var(--bg-option-hover);
-      border-color: var(--pink);
-      transform: translateY(-2px);
-    }
-    .opt-card.selected {
-      background: rgba(255, 120, 154, 0.16);
-      border-color: var(--pink);
-      box-shadow: 0 0 0 1px var(--pink), 0 8px 20px rgba(255, 120, 154, 0.15);
-    }
+    .opt-card:hover { background: var(--bg-option-hover); border-color: var(--pink); transform: translateY(-2px); }
+    .opt-card.selected { background: rgba(255, 120, 154, 0.16); border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 8px 20px rgba(255, 120, 154, 0.15); }
     .opt-emoji { font-size: 1.35rem; margin-bottom: 2px; }
     .opt-title { font-size: 0.98rem; font-weight: 700; color: var(--text-main); }
     .opt-sub { font-size: 0.77rem; color: var(--text-muted); line-height: 1.35; }
-    .opt-tag {
-      display: inline-block;
-      margin-top: 4px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.63rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pink-soft);
-    }
+    .opt-tag { display: inline-block; margin-top: 4px; font-family: 'Space Mono', monospace; font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pink-soft); }
 
-    /* Custom Manual Time Box */
+    /* Manual Time Box */
     .custom-time-box {
-      display: none;
-      width: 100%;
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255, 120, 154, 0.08);
-      border: 1px solid rgba(255, 120, 154, 0.35);
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      animation: rise 0.35s ease both;
+      display: none; width: 100%; margin-top: 14px; padding: 16px; border-radius: 16px;
+      background: rgba(255, 120, 154, 0.08); border: 1px solid rgba(255, 120, 154, 0.35);
+      flex-direction: column; align-items: center; gap: 12px; animation: rise 0.35s ease both;
     }
     .custom-time-box.open { display: flex; }
-    .custom-time-label {
-      font-size: 0.82rem;
-      color: var(--pink-soft);
-      font-weight: 600;
-    }
-    .custom-time-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-    }
+    .custom-time-label { font-size: 0.82rem; color: var(--pink-soft); font-weight: 600; }
+    .custom-time-row { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
     .time-input {
-      background: rgba(19, 13, 20, 0.9);
-      border: 1px solid var(--pink);
-      color: var(--text-main);
-      font-family: 'Space Mono', monospace;
-      font-size: 1.1rem;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 12px;
-      color-scheme: dark;
-      outline: none;
+      background: rgba(19, 13, 20, 0.9); border: 1px solid var(--pink); color: var(--text-main);
+      font-family: 'Space Mono', monospace; font-size: 1.1rem; font-weight: 700;
+      padding: 10px 16px; border-radius: 12px; color-scheme: dark; outline: none;
     }
-
     .link-subtle {
-      margin-top: 16px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      cursor: pointer;
-      font-family: inherit;
+      margin-top: 16px; background: none; border: none; color: var(--text-muted); font-size: 0.8rem;
+      text-decoration: underline; text-underline-offset: 4px; cursor: pointer; font-family: inherit;
     }
     .link-subtle:hover { color: var(--pink-soft); }
 
-    /* FINALE: VINTAGE CREAM DATE PASS TICKET */
+    /* Date Pass Ticket */
     .date-pass {
-      width: 100%;
-      background: var(--cream-paper);
-      color: var(--cream-ink);
-      border-radius: 16px;
-      display: grid;
-      grid-template-columns: 102px 1fr;
-      position: relative;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
-      margin-bottom: 18px;
-      overflow: hidden;
-      text-align: left;
+      width: 100%; background: var(--cream-paper); color: var(--cream-ink); border-radius: 16px;
+      display: grid; grid-template-columns: 102px 1fr; position: relative;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35); margin-bottom: 18px; overflow: hidden; text-align: left;
     }
     .pass-left {
-      padding: 16px 10px;
-      border-right: 2px dashed #DFC9CF;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      position: relative;
-      background: #FFF1F4;
-      text-align: center;
+      padding: 16px 10px; border-right: 2px dashed #DFC9CF; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; position: relative; background: #FFF1F4; text-align: center;
     }
-    .pass-left::before, .pass-left::after {
-      content: "";
-      position: absolute;
-      right: -9px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg-card);
-    }
+    .pass-left::before, .pass-left::after { content: ""; position: absolute; right: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg-card); }
     .pass-left::before { top: -8px; }
     .pass-left::after { bottom: -8px; }
+    .admit-label { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; color: #C25372; font-weight: 700; }
+    .pass-right { padding: 15px; display: flex; flex-direction: column; gap: 7px; }
+    .pass-header { font-family: 'Space Mono', monospace; font-size: 0.64rem; letter-spacing: 0.14em; color: var(--cream-muted); text-transform: uppercase; margin-bottom: 2px; }
+    .pass-row { display: grid; grid-template-columns: 82px 1fr; gap: 6px; align-items: baseline; font-size: 0.79rem; }
+    .pass-key { font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--cream-muted); text-transform: uppercase; }
+    .pass-val { font-weight: 700; color: var(--cream-ink); line-height: 1.3; }
 
-    .admit-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      color: #C25372;
-      font-weight: 700;
-    }
-    .pass-right {
-      padding: 15px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .pass-header {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      color: var(--cream-muted);
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .pass-row {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      gap: 6px;
-      align-items: baseline;
-      font-size: 0.79rem;
-    }
-    .pass-key {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.6rem;
-      color: var(--cream-muted);
-      text-transform: uppercase;
-    }
-    .pass-val {
-      font-weight: 700;
-      color: var(--cream-ink);
-      line-height: 1.3;
-    }
-
-    .countdown-line {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      letter-spacing: 0.04em;
-    }
-    .countdown-line strong {
-      color: var(--text-main);
-      font-size: 0.92rem;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      width: 100%;
-      margin-bottom: 14px;
-    }
+    .countdown-line { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 18px; letter-spacing: 0.04em; }
+    .countdown-line strong { color: var(--text-main); font-size: 0.92rem; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; margin-bottom: 14px; }
     .btn-pill-pink {
-      background: linear-gradient(135deg, #FF7597, #F25C84);
-      color: #1A0E14;
-      border: none;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px var(--pink-glow);
-      transition: transform 0.15s ease;
+      background: linear-gradient(135deg, #FF7597, #F25C84); color: #1A0E14; border: none;
+      padding: 12px 26px; border-radius: 999px; font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px var(--pink-glow); transition: transform 0.15s ease;
     }
     .btn-pill-pink:hover { transform: translateY(-1px); }
-
     .btn-pill-dark {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: 1px solid var(--border-subtle);
+      padding: 12px 20px; border-radius: 999px; font-family: inherit; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .btn-pill-dark:hover {
-      border-color: var(--pink);
-      background: rgba(255, 120, 154, 0.12);
-    }
-
-    .sync-status {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      color: #9EE6B8;
-      min-height: 18px;
-      margin-bottom: 12px;
-    }
-
+    .btn-pill-dark:hover { border-color: var(--pink); background: rgba(255, 120, 154, 0.12); }
+    .sync-status { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: #9EE6B8; min-height: 18px; margin-bottom: 12px; }
     .route-nav-btn {
-      width: 100%;
-      background: rgba(255, 247, 238, 0.06);
-      border: 1px dashed rgba(255, 163, 186, 0.45);
-      color: var(--pink-soft);
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.76rem;
-      cursor: pointer;
-      margin-top: 4px;
-      transition: background 0.2s ease, transform 0.15s ease;
+      width: 100%; background: rgba(255, 247, 238, 0.06); border: 1px dashed rgba(255, 163, 186, 0.45);
+      color: var(--pink-soft); padding: 13px 16px; border-radius: 14px; font-family: 'Space Mono', monospace;
+      font-size: 0.76rem; cursor: pointer; margin-top: 4px; transition: background 0.2s ease, transform 0.15s ease;
     }
-    .route-nav-btn:hover {
-      background: rgba(255, 120, 154, 0.12);
-      transform: translateY(-1px);
-    }
+    .route-nav-btn:hover { background: rgba(255, 120, 154, 0.12); transform: translateY(-1px); }
 
-    /* =====================================================================
-       POKEMON BOOSTER PACK UNBOXING + TCG ITINERARY CARDS
-    ===================================================================== */
-    .pack-stage {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 6px 0 22px;
-      position: relative;
-    }
+    /* Booster Pack & TCG Cards */
+    .pack-stage { width: 100%; display: flex; flex-direction: column; align-items: center; margin: 6px 0 22px; position: relative; }
     .pack-stage.opened { display: none; }
-
     .booster-pack {
-      position: relative;
-      width: 236px;
-      height: 332px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.25s ease;
-      animation: packFloat 3s ease-in-out infinite;
+      position: relative; width: 236px; height: 332px; cursor: pointer; user-select: none;
+      -webkit-tap-highlight-color: transparent; transition: transform 0.25s ease; animation: packFloat 3s ease-in-out infinite;
     }
-    .booster-pack:hover {
-      transform: scale(1.03) rotate(-1deg);
-    }
-    @keyframes packFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
+    .booster-pack:hover { transform: scale(1.03) rotate(-1deg); }
+    @keyframes packFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
     .pack-top-seal {
-      position: relative;
-      height: 34px;
-      background: repeating-linear-gradient(
-        90deg,
-        #E5B263 0px, #E5B263 5px,
-        #C78D38 5px, #C78D38 9px
-      );
-      border: 2px solid #FFF2D0;
-      border-bottom: 2px dashed rgba(39, 30, 34, 0.55);
-      border-radius: 8px 8px 2px 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 3;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      transform-origin: left center;
+      position: relative; height: 34px;
+      background: repeating-linear-gradient(90deg, #E5B263 0px, #E5B263 5px, #C78D38 5px, #C78D38 9px);
+      border: 2px solid #FFF2D0; border-bottom: 2px dashed rgba(39, 30, 34, 0.55); border-radius: 8px 8px 2px 2px;
+      display: flex; align-items: center; justify-content: center; z-index: 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); transform-origin: left center;
     }
     .pack-top-seal span {
-      background: #271E22;
-      color: #FFE4A8;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.56rem;
-      letter-spacing: 0.12em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
+      background: #271E22; color: #FFE4A8; font-family: 'Space Mono', monospace;
+      font-size: 0.56rem; letter-spacing: 0.12em; padding: 2px 8px; border-radius: 999px; font-weight: 700;
     }
-
     .pack-body {
-      position: relative;
-      height: 274px;
-      background:
-        linear-gradient(145deg, #2D1638 0%, #4A1B3E 42%, #9E2C59 80%, #FF789A 100%);
-      border-left: 2px solid rgba(255, 228, 168, 0.85);
-      border-right: 2px solid rgba(255, 228, 168, 0.85);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 16px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 120, 154, 0.25);
+      position: relative; height: 274px;
+      background: linear-gradient(145deg, #2D1638 0%, #4A1B3E 42%, #9E2C59 80%, #FF789A 100%);
+      border-left: 2px solid rgba(255, 228, 168, 0.85); border-right: 2px solid rgba(255, 228, 168, 0.85);
+      overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 18px 16px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 120, 154, 0.25);
     }
-
     .pack-body::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: linear-gradient(
-        115deg,
-        transparent 30%,
-        rgba(255, 255, 255, 0.28) 46%,
-        rgba(255, 224, 150, 0.35) 50%,
-        rgba(163, 228, 255, 0.25) 54%,
-        transparent 70%
-      );
-      animation: holoSweep 3.2s ease-in-out infinite;
-      pointer-events: none;
+      content: ""; position: absolute; inset: -40%;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.28) 46%, rgba(255,224,150,0.35) 50%, rgba(163,228,255,0.25) 54%, transparent 70%);
+      animation: holoSweep 3.2s ease-in-out infinite; pointer-events: none;
     }
-    @keyframes holoSweep {
-      0% { transform: translateX(-65%) rotate(10deg); }
-      50% { transform: translateX(65%) rotate(10deg); }
-      100% { transform: translateX(-65%) rotate(10deg); }
-    }
-
+    @keyframes holoSweep { 0% { transform: translateX(-65%) rotate(10deg); } 50% { transform: translateX(65%) rotate(10deg); } 100% { transform: translateX(-65%) rotate(10deg); } }
     .pack-bottom-seal {
-      height: 24px;
-      background: repeating-linear-gradient(
-        90deg,
-        #E5B263 0px, #E5B263 5px,
-        #C78D38 5px, #C78D38 9px
-      );
-      border: 2px solid #FFF2D0;
-      border-top: none;
-      border-radius: 2px 2px 8px 8px;
+      height: 24px; background: repeating-linear-gradient(90deg, #E5B263 0px, #E5B263 5px, #C78D38 5px, #C78D38 9px);
+      border: 2px solid #FFF2D0; border-top: none; border-radius: 2px 2px 8px 8px;
     }
-
-    .pack-edition {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      color: #FFE4A8;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 2;
-    }
+    .pack-edition { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.16em; color: #FFE4A8; text-transform: uppercase; position: relative; z-index: 2; }
     .pack-emblem {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
+      width: 108px; height: 108px; border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 245, 220, 0.24), rgba(255, 120, 154, 0.08));
-      border: 2px solid rgba(255, 228, 168, 0.75);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      position: relative;
-      z-index: 2;
+      border: 2px solid rgba(255, 228, 168, 0.75); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px; position: relative; z-index: 2;
       box-shadow: 0 0 24px rgba(255, 214, 128, 0.35);
     }
     .pack-emblem-icon { font-size: 2.35rem; }
-    .pack-emblem-sub {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.56rem;
-      color: #FFF7EE;
-      letter-spacing: 0.12em;
-    }
-    .pack-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 1.32rem;
-      font-weight: 700;
-      color: #FFFDF8;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-      line-height: 1.15;
-      position: relative;
-      z-index: 2;
-    }
-    .pack-cta {
-      background: #FFF7EE;
-      color: #271E22;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 7px 14px;
-      border-radius: 999px;
-      position: relative;
-      z-index: 2;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
+    .pack-emblem-sub { font-family: 'Space Mono', monospace; font-size: 0.56rem; color: #FFF7EE; letter-spacing: 0.12em; }
+    .pack-title { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.32rem; font-weight: 700; color: #FFFDF8; text-shadow: 0 2px 10px rgba(0,0,0,0.45); line-height: 1.15; position: relative; z-index: 2; }
+    .pack-cta { background: #FFF7EE; color: #271E22; font-family: 'Space Mono', monospace; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; padding: 7px 14px; border-radius: 999px; position: relative; z-index: 2; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+    .booster-pack.ripping { animation: none; pointer-events: none; }
+    .booster-pack.ripping .pack-top-seal { animation: ripTop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .booster-pack.ripping .pack-body, .booster-pack.ripping .pack-bottom-seal { animation: packDropOut 0.5s ease 0.25s forwards; }
+    @keyframes ripTop { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 45% { transform: translate(35px,-18px) rotate(14deg); opacity: 1; } 100% { transform: translate(160px,-45px) rotate(32deg); opacity: 0; } }
+    @keyframes packDropOut { 0% { transform: translateY(0) scale(1); opacity: 1; } 40% { transform: translateY(-6px) scale(1.04); filter: brightness(1.6); opacity: 1; } 100% { transform: translateY(55px) scale(0.88); opacity: 0; } }
+    .pack-flash { position: fixed; inset: 0; background: radial-gradient(circle, rgba(255,240,210,0.85), rgba(255,120,154,0.35), transparent 70%); opacity: 0; pointer-events: none; z-index: 998; }
+    .pack-flash.active { animation: flashBurst 0.65s ease-out forwards; }
+    @keyframes flashBurst { 0% { opacity: 0; transform: scale(0.6); } 30% { opacity: 0.9; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.5); } }
 
-    .booster-pack.ripping {
-      animation: none;
-      pointer-events: none;
-    }
-    .booster-pack.ripping .pack-top-seal {
-      animation: ripTop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .booster-pack.ripping .pack-body,
-    .booster-pack.ripping .pack-bottom-seal {
-      animation: packDropOut 0.5s ease 0.25s forwards;
-    }
-    @keyframes ripTop {
-      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-      45% { transform: translate(35px, -18px) rotate(14deg); opacity: 1; }
-      100% { transform: translate(160px, -45px) rotate(32deg); opacity: 0; }
-    }
-    @keyframes packDropOut {
-      0% { transform: translateY(0) scale(1); opacity: 1; }
-      40% { transform: translateY(-6px) scale(1.04); filter: brightness(1.6); opacity: 1; }
-      100% { transform: translateY(55px) scale(0.88); opacity: 0; }
-    }
-
-    .pack-flash {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle, rgba(255, 240, 210, 0.85), rgba(255, 120, 154, 0.35), transparent 70%);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 998;
-    }
-    .pack-flash.active {
-      animation: flashBurst 0.65s ease-out forwards;
-    }
-    @keyframes flashBurst {
-      0% { opacity: 0; transform: scale(0.6); }
-      30% { opacity: 0.9; transform: scale(1.1); }
-      100% { opacity: 0; transform: scale(1.5); }
-    }
-
-    .route-list {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      gap: 15px;
-      text-align: left;
-      margin-bottom: 20px;
-    }
+    .route-list { width: 100%; display: none; flex-direction: column; gap: 15px; text-align: left; margin-bottom: 20px; }
     .route-list.revealed { display: flex; }
-
     .tcg-card {
-      position: relative;
-      background: linear-gradient(155deg, #FFFDF8 0%, #FFF3E4 100%);
-      color: var(--cream-ink);
-      border-radius: 16px;
-      padding: 6px;
-      border: 2px solid #E5B263;
+      position: relative; background: linear-gradient(155deg, #FFFDF8 0%, #FFF3E4 100%);
+      color: var(--cream-ink); border-radius: 16px; padding: 6px; border: 2px solid #E5B263;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 228, 168, 0.45);
-      overflow: hidden;
-      opacity: 0;
-      animation: dealCard 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      overflow: hidden; opacity: 0; animation: dealCard 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .tcg-card.holo {
-      border-color: #FF8AA8;
-      box-shadow: 0 12px 28px rgba(255, 120, 154, 0.25), 0 0 18px rgba(229, 178, 99, 0.35);
-    }
+    .tcg-card.holo { border-color: #FF8AA8; box-shadow: 0 12px 28px rgba(255, 120, 154, 0.25), 0 0 18px rgba(229, 178, 99, 0.35); }
     .tcg-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        120deg,
-        transparent 25%,
-        rgba(255, 255, 255, 0.42) 48%,
-        rgba(255, 214, 153, 0.25) 52%,
-        transparent 75%
-      );
-      transform: translateX(-110%);
-      transition: transform 0.7s ease;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.42) 48%, rgba(255,214,153,0.25) 52%, transparent 75%);
+      transform: translateX(-110%); transition: transform 0.7s ease; pointer-events: none;
     }
-    .tcg-card:hover::after {
-      transform: translateX(110%);
-    }
-
-    @keyframes dealCard {
-      0% { opacity: 0; transform: translateY(36px) scale(0.92) rotateX(18deg); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
-    }
-
-    .tcg-inner {
-      border: 1.5px solid #271E22;
-      border-radius: 11px;
-      overflow: hidden;
-      background: var(--cream-paper);
-    }
+    .tcg-card:hover::after { transform: translateX(110%); }
+    @keyframes dealCard { 0% { opacity: 0; transform: translateY(36px) scale(0.92) rotateX(18deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0); } }
+    .tcg-inner { border: 1.5px solid #271E22; border-radius: 11px; overflow: hidden; background: var(--cream-paper); }
     .tcg-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      background: #F4E6DC;
-      border-bottom: 1px dashed #CDB9B0;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 13px; background: #F4E6DC; border-bottom: 1px dashed #CDB9B0;
+      font-family: 'Space Mono', monospace; font-size: 0.66rem; font-weight: 700;
     }
-    .tcg-card.holo .tcg-head {
-      background: linear-gradient(90deg, #FBE4EA, #F9EEDB);
-      color: #8E2C47;
-    }
-    .tcg-rarity {
-      font-size: 0.6rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #271E22;
-      color: #FFE4A8;
-      letter-spacing: 0.06em;
-    }
+    .tcg-card.holo .tcg-head { background: linear-gradient(90deg, #FBE4EA, #F9EEDB); color: #8E2C47; }
+    .tcg-rarity { font-size: 0.6rem; padding: 2px 7px; border-radius: 999px; background: #271E22; color: #FFE4A8; letter-spacing: 0.06em; }
     .tcg-stage {
-      height: 102px;
-      background: radial-gradient(circle at center, #FFFDF9, #F5E8DC);
-      border-bottom: 1px dashed #DFCEC6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
+      height: 102px; background: radial-gradient(circle at center, #FFFDF9, #F5E8DC);
+      border-bottom: 1px dashed #DFCEC6; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
     }
     .tcg-stage svg { width: 195px; height: 94px; overflow: visible; }
-    .tcg-card-num {
-      position: absolute;
-      bottom: 5px;
-      right: 10px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.56rem;
-      color: var(--cream-muted);
-      letter-spacing: 0.08em;
-    }
-    .tcg-body { padding: 13px 14px 15px; }
-    .tcg-place {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.24rem;
-      font-weight: 700;
-      line-height: 1.22;
-      margin-bottom: 4px;
-      color: var(--cream-ink);
-    }
-    .tcg-loc {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.67rem;
-      color: #B44332;
-      display: block;
-      margin-bottom: 7px;
-    }
-    .tcg-desc {
-      font-size: 0.82rem;
-      line-height: 1.48;
-      color: #4A3E43;
-    }
+    .tcg-card-num { position: absolute; bottom: 5px; right: 10px; font-family: 'Space Mono', monospace; font-size: 0.56rem; color: var(--cream-muted); letter-spacing: 0.08em; }
+    .tcg-body { padding: 12px 14px 14px; }
+    .tcg-place { font-family: 'Playfair Display', Georgia, serif; font-size: 1.22rem; font-weight: 700; line-height: 1.24; margin-bottom: 4px; color: var(--cream-ink); }
+    .tcg-loc { font-family: 'Space Mono', monospace; font-size: 0.67rem; color: #B44332; display: block; }
 
-    /* CALENDAR STEP */
-    .cal-box {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 20px 16px;
-      margin-bottom: 20px;
-    }
-    .cal-kicker {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .cal-month {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 1.65rem;
-      margin-bottom: 16px;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      font-size: 0.8rem;
-    }
-    .cal-day-head {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      padding-bottom: 6px;
-    }
-    .cal-cell {
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.035);
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    /* Calendar */
+    .cal-box { width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 20px 16px; margin-bottom: 20px; }
+    .cal-kicker { font-family: 'Space Mono', monospace; font-size: 0.64rem; letter-spacing: 0.14em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .cal-month { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.65rem; margin-bottom: 16px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; font-size: 0.8rem; }
+    .cal-day-head { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--text-muted); padding-bottom: 6px; }
+    .cal-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(255, 255, 255, 0.035); color: var(--text-muted); font-weight: 500; }
     .cal-cell.empty { background: transparent; }
-    .cal-cell.highlight {
-      background: var(--pink);
-      color: #1A0E14;
-      font-weight: 800;
-      box-shadow: 0 0 18px var(--pink-glow);
-      animation: popBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    }
+    .cal-cell.highlight { background: var(--pink); color: #1A0E14; font-weight: 800; box-shadow: 0 0 18px var(--pink-glow); animation: popBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 
-    /* Ambient SVG Animations on Revealed TCG Cards */
+    /* SVG Animations */
     .anim-part { transform-box: fill-box; transform-origin: center; }
     .scene-oven .oven-glow { animation: pulseGlow 2.2s ease-in-out infinite; }
     .scene-oven .croissant { animation: breathe 2.4s ease-in-out infinite; }
     .scene-oven .steam { animation: steamRise 1.6s ease-out infinite; }
     .scene-oven .steam-2 { animation-delay: 0.35s; }
     .scene-oven .steam-3 { animation-delay: 0.7s; }
-
     .scene-book .book-wrap { animation: bobSoft 2.6s ease-in-out infinite; }
-
     .scene-perfume .bottle-glint { animation: pulseGlow 2s ease-in-out infinite; }
     .scene-perfume .mist { animation: mistPulse 2.4s ease-in-out infinite; }
-
     .scene-arcade .screen-glow { animation: pulseGlow 1.5s ease-in-out infinite; }
     .scene-arcade .joystick { animation: wiggleIdle 1.8s ease-in-out infinite; }
-
     .scene-froyo .froyo-cup { animation: bobSoft 2.3s ease-in-out infinite; }
-
     .scene-dinner .ember { animation: pulseGlow 1.5s ease-in-out infinite; }
     .scene-dinner .grill-smoke { animation: steamRise 1.5s ease-out infinite; }
     .scene-dinner .smoke-2 { animation-delay: 0.45s; }
-
     @keyframes pulseGlow { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
     @keyframes breathe { 0%, 100% { transform: scale(0.97); } 50% { transform: scale(1.04); } }
     @keyframes steamRise { 0% { opacity: 0; transform: translateY(6px); } 45% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-12px); } }
@@ -1007,7 +394,6 @@
   <div class="pack-flash" id="pack-flash"></div>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Looping Background Audio (Default On + Auto-start on First Interaction) -->
   <audio id="bg-music" loop autoplay preload="auto">
     <source src="https://files.catbox.moe/vpkfn8.mp3" type="audio/mpeg" />
   </audio>
@@ -1018,24 +404,17 @@
   </button>
 
   <main class="app-shell">
-    <div class="progress-track">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
-
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="top-nav">
       <button class="back-btn hidden" id="back-btn" type="button">← back</button>
       <span class="step-badge" id="step-badge">Buat Ecinn</span>
     </div>
 
     <div class="steps-wrap">
-      <!-- STEP 1: INVITATION WITH DODGING "NO" BUTTON -->
+      <!-- STEP 1 -->
       <section class="step active" id="step-ask" data-step="1">
         <div class="hero-illus">
-          <img
-            class="mascot-gif"
-            src="https://media.tenor.com/zjBDhwhblFMAAAAj/pinching-cheeks-bubu-angry.gif"
-            alt="Bubu Dudu Ask"
-          />
+          <img class="mascot-gif" src="https://media.tenor.com/zjBDhwhblFMAAAAj/pinching-cheeks-bubu-angry.gif" alt="Bubu Dudu Ask" />
         </div>
         <h1 class="serif-heading">Will you go out with me, Cincinna?</h1>
         <p class="sub-copy">Minggu, 13 Desember 2026 ke Mall Kelapa Gading.<br />Jawab ya nengg 😌</p>
@@ -1045,47 +424,34 @@
         </div>
       </section>
 
-      <!-- STEP 2: YAAS CELEBRATION -->
+      <!-- STEP 2 -->
       <section class="step" id="step-yaas" data-step="2">
         <div class="yaas-text">YAAS!</div>
         <div class="hero-illus">
-          <img
-            class="mascot-gif"
-            src="https://media.tenor.com/oWTGv7XpHY4AAAAj/sseeyall-bubu-dudu.gif"
-            alt="Bubu Dudu Yaas"
-          />
+          <img class="mascot-gif" src="https://media.tenor.com/oWTGv7XpHY4AAAAj/sseeyall-bubu-dudu.gif" alt="Bubu Dudu Yaas" />
         </div>
         <p class="sub-copy">U have to answer some question first...</p>
       </section>
 
-      <!-- STEP 3: CHOOSE START TIME (Fixed Date: 13 Dec 2026 + Manual Option) -->
+      <!-- STEP 3 -->
       <section class="step" id="step-time" data-step="3">
         <span class="date-pill-fixed">📅 Minggu, 13 Desember 2026</span>
         <h2 class="serif-heading">Enaknya jam berapa?</h2>
         <p class="sub-copy">Plannya aku ke kost kamu sekalian nitip tas gym, abis itu kita naik Taxii, mau aku sampe sana jam berapa?—biar kamu punya spare waktu siap-siap</p>
         <div class="grid-2" id="time-options">
           <button class="opt-card center" data-time="11:00" type="button">
-            <span class="opt-emoji">☀️</span>
-            <span class="opt-title">11:00 WIB</span>
-            <span class="opt-sub">Mulai siang</span>
+            <span class="opt-emoji">☀️</span><span class="opt-title">11:00 WIB</span><span class="opt-sub">Mulai siang</span>
           </button>
           <button class="opt-card center" data-time="12:30" type="button">
-            <span class="opt-emoji">🌤️</span>
-            <span class="opt-title">12:30 WIB</span>
-            <span class="opt-sub">Pas siang</span>
+            <span class="opt-emoji">🌤️</span><span class="opt-title">12:30 WIB</span><span class="opt-sub">Pas siang</span>
           </button>
           <button class="opt-card center" data-time="13:30" type="button">
-            <span class="opt-emoji">☕</span>
-            <span class="opt-title">13:30 WIB</span>
-            <span class="opt-sub">Sore dikit</span>
+            <span class="opt-emoji">☕</span><span class="opt-title">13:30 WIB</span><span class="opt-sub">Sore dikit</span>
           </button>
           <button class="opt-card center" id="btn-custom-time-toggle" type="button">
-            <span class="opt-emoji">⏰</span>
-            <span class="opt-title">Pilih Sendiri</span>
-            <span class="opt-sub">Isi jam bebas</span>
+            <span class="opt-emoji">⏰</span><span class="opt-title">Pilih Sendiri</span><span class="opt-sub">Isi jam bebas</span>
           </button>
         </div>
-
         <div class="custom-time-box" id="custom-time-box">
           <label class="custom-time-label" for="custom-time-input">Pilih jam yang kamu mau (WIB):</label>
           <div class="custom-time-row">
@@ -1095,74 +461,62 @@
         </div>
       </section>
 
-      <!-- STEP 4: MAIN COURSE Q1 (1/3) -->
+      <!-- STEP 4 -->
       <section class="step" id="step-food-q1" data-step="4">
         <span class="date-pill-fixed">🍽️ Main Course • 1/3</span>
         <h2 class="serif-heading">Untuk makan utamanya, lagi pengen yang gimana?</h2>
         <p class="sub-copy">Which one u prefer ade ecin, buat konteks tambahan, kita bakal ada some activitiesnya sebelum main course</p>
         <div class="grid-2">
           <button class="opt-card" data-broth="kuah" type="button">
-            <span class="opt-emoji">🍜</span>
-            <span class="opt-title">Berkuah &amp; Hangat</span>
+            <span class="opt-emoji">🍜</span><span class="opt-title">Berkuah &amp; Hangat</span>
             <span class="opt-sub">Kuah gurih yang bikin nyaman dan menghangatkan</span>
           </button>
           <button class="opt-card" data-broth="kering" type="button">
-            <span class="opt-emoji">🔥</span>
-            <span class="opt-title">Tanpa Kuah</span>
+            <span class="opt-emoji">🔥</span><span class="opt-title">Tanpa Kuah</span>
             <span class="opt-sub">Panggang, hotplate, sushi segar, atau katsu renyah</span>
           </button>
         </div>
       </section>
 
-      <!-- STEP 5: MAIN COURSE Q2 (2/3) -->
+      <!-- STEP 5 -->
       <section class="step" id="step-food-q2" data-step="5">
         <span class="date-pill-fixed">🍽️ Main Course • 2/3</span>
         <h2 class="serif-heading">Habis aktivitas seru, enaknya gaya makan yang mana?</h2>
         <p class="sub-copy">Pilih suasana makan yang paling pas sama energimu nanti.</p>
         <div class="grid-1" id="food-q2-options">
           <button class="opt-card" data-style="interactive" type="button">
-            <span class="opt-emoji">🍳</span>
-            <span class="opt-title">Seru Masak / Sizzling Panas</span>
+            <span class="opt-emoji">🍳</span><span class="opt-title">Seru Masak / Sizzling Panas</span>
             <span class="opt-sub">Panggang daging bareng di meja atau aduk hotplate mendesis</span>
           </button>
           <button class="opt-card" data-style="served" type="button">
-            <span class="opt-emoji">🥢</span>
-            <span class="opt-title">Tinggal Santap Santai</span>
+            <span class="opt-emoji">🥢</span><span class="opt-title">Tinggal Santap Santai</span>
             <span class="opt-sub">Duduk manis, pesan, langsung nikmati sambil ngobrol santai</span>
           </button>
         </div>
       </section>
 
-      <!-- STEP 6: MAIN COURSE Q3 (3/3) -->
+      <!-- STEP 6 -->
       <section class="step" id="step-food-q3" data-step="6">
         <span class="date-pill-fixed">🍽️ Main Course • 3/3</span>
         <h2 class="serif-heading">Kalau soal rasa &amp; porsi, lagi ngidam yang gimana?</h2>
         <p class="sub-copy">Satu pertanyaan terakhir biar rekomendasinya makin pas!</p>
         <div class="grid-2" id="food-q3-options">
           <button class="opt-card" data-craving="jepang" type="button">
-            <span class="opt-emoji">🇯🇵</span>
-            <span class="opt-title">Japanese Vibes</span>
-            <span class="opt-sub">BBQ, ramen, sushi, katsu, atau pepper rice</span>
+            <span class="opt-emoji">🇯🇵</span><span class="opt-title">Japanese Vibes</span><span class="opt-sub">BBQ, ramen, sushi, katsu, atau pepper rice</span>
           </button>
           <button class="opt-card" data-craving="comfort" type="button">
-            <span class="opt-emoji">🍛</span>
-            <span class="opt-title">Comfort Food</span>
-            <span class="opt-sub">Menu akrab &amp; rumahan yang pasti masuk</span>
+            <span class="opt-emoji">🍛</span><span class="opt-title">Comfort / Nusantara</span><span class="opt-sub">Menu rempah, rumahan, atau kuah hangat</span>
           </button>
           <button class="opt-card" data-craving="light" type="button">
-            <span class="opt-emoji">🍣</span>
-            <span class="opt-title">Segar / Sharing</span>
-            <span class="opt-sub">Nggak terlalu berat, enak buat cicip bareng</span>
+            <span class="opt-emoji">🍣</span><span class="opt-title">Segar / Sharing</span><span class="opt-sub">Nggak terlalu berat, enak buat cicip bareng</span>
           </button>
           <button class="opt-card" data-craving="heavy" type="button">
-            <span class="opt-emoji">🥩</span>
-            <span class="opt-title">Gurih &amp; Puas</span>
-            <span class="opt-sub">Porsi mantap buat isi ulang tenaga penuh</span>
+            <span class="opt-emoji">🥩</span><span class="opt-title">Gurih &amp; Puas</span><span class="opt-sub">Porsi mantap buat isi ulang tenaga penuh</span>
           </button>
         </div>
       </section>
 
-      <!-- STEP 7: FINAL RESTAURANT PICK -->
+      <!-- STEP 7 -->
       <section class="step" id="step-food-pick" data-step="7">
         <span class="date-pill-fixed">🍽️ Main Course • Rekomendasi</span>
         <h2 class="serif-heading">Pilih tempat makan utamanya!</h2>
@@ -1171,71 +525,40 @@
         <button class="link-subtle" id="btn-toggle-all-resto" type="button">Lihat semua opsi restoran</button>
       </section>
 
-      <!-- STEP 8: FINALE — IT'S A DATE! -->
+      <!-- STEP 8 -->
       <section class="step" id="step-finale" data-step="8">
         <h2 class="serif-heading" style="margin-bottom: 16px;">It's a date!</h2>
-
         <div class="date-pass">
           <div class="pass-left">
-            <img
-              class="pass-gif"
-              src="https://media.tenor.com/D6HDHJLAqb4AAAAj/dudu-bubu-dudu.gif"
-              alt="Bubu Dudu Date Pass"
-            />
+            <img class="pass-gif" src="https://media.tenor.com/D6HDHJLAqb4AAAAj/dudu-bubu-dudu.gif" alt="Bubu Dudu Date Pass" />
             <span class="admit-label">ADMIT TWO</span>
           </div>
           <div class="pass-right">
             <div class="pass-header">DATE PASS • MKG 131226</div>
-            <div class="pass-row">
-              <span class="pass-key">WHO</span>
-              <span class="pass-val">Erdef &amp; Ecin</span>
-            </div>
-            <div class="pass-row">
-              <span class="pass-key">WHEN</span>
-              <span class="pass-val">Minggu, 13 Des 2026</span>
-            </div>
-            <div class="pass-row">
-              <span class="pass-key">TIME</span>
-              <span class="pass-val" id="pass-time">—</span>
-            </div>
-            <div class="pass-row">
-              <span class="pass-key">WHERE</span>
-              <span class="pass-val">Gafoy &amp; MKG</span>
-            </div>
-            <div class="pass-row">
-              <span class="pass-key">MAIN COURSE</span>
-              <span class="pass-val" id="pass-dinner">—</span>
-            </div>
+            <div class="pass-row"><span class="pass-key">WHO</span><span class="pass-val">Erdef &amp; Ecin</span></div>
+            <div class="pass-row"><span class="pass-key">WHEN</span><span class="pass-val">Minggu, 13 Des 2026</span></div>
+            <div class="pass-row"><span class="pass-key">TIME</span><span class="pass-val" id="pass-time">—</span></div>
+            <div class="pass-row"><span class="pass-key">WHERE</span><span class="pass-val">Gafoy &amp; MKG</span></div>
+            <div class="pass-row"><span class="pass-key">MAIN COURSE</span><span class="pass-val" id="pass-dinner">—</span></div>
           </div>
         </div>
-
-        <div class="countdown-line">
-          STARTS IN <strong id="finale-countdown">00D 00:00:00</strong>
-        </div>
-
+        <div class="countdown-line">STARTS IN <strong id="finale-countdown">00D 00:00:00</strong></div>
         <div class="action-row">
           <button class="btn-pill-pink" id="btn-open-cal" type="button">Add to calendar</button>
         </div>
-
         <div class="sync-status" id="sync-status"></div>
-
-        <button class="route-nav-btn" id="btn-open-itinerary" type="button">
-          🎟️ Ini Itinerary singkatnya (Tap to open) →
-        </button>
+        <button class="route-nav-btn" id="btn-open-itinerary" type="button">🎟️ Ini Itinerary singkatnya (Tap to open) →</button>
       </section>
 
-      <!-- STEP 9: SEPARATE ITINERARY PAGE (POKEMON BOOSTER PACK UNBOXING) -->
+      <!-- STEP 9: ITINERARY UNBOXING -->
       <section class="step" id="step-itinerary" data-step="9">
         <span class="date-pill-fixed">🎟️ Gafoy &amp; MKG Route</span>
         <h2 class="serif-heading">Itinerary-Itinerary an</h2>
         <p class="sub-copy" id="itinerary-sub">Tap booster pack di bawah untuk unboxing seluruh kartu rencana hari Minggu kita!</p>
 
-        <!-- Sealed Booster Pack -->
         <div class="pack-stage" id="pack-stage">
           <div class="booster-pack" id="booster-pack" role="button" tabindex="0" aria-label="Buka Booster Pack Itinerary">
-            <div class="pack-top-seal">
-              <span>✂ TEAR HERE ✂</span>
-            </div>
+            <div class="pack-top-seal"><span>✂ TEAR HERE ✂</span></div>
             <div class="pack-body">
               <span class="pack-edition">SUNDAY DATE EDITION</span>
               <div class="pack-emblem">
@@ -1249,30 +572,22 @@
           </div>
         </div>
 
-        <!-- Revealed TCG Cards -->
         <div class="route-list" id="route-list"></div>
-
         <button class="btn-pill-dark" id="btn-back-from-itinerary" type="button">← Kembali ke Date Pass</button>
         <button class="link-subtle" id="btn-replay-unbox" type="button" style="display: none;">Bungkus ulang pack ↻</button>
       </section>
 
-      <!-- STEP 10: ADD TO CALENDAR VIEW -->
+      <!-- STEP 10: CALENDAR -->
       <section class="step" id="step-calendar" data-step="10">
         <div class="cal-box">
           <div class="cal-kicker">ADDING TO YOUR CALENDAR</div>
           <div class="cal-month">December 2026</div>
           <div class="cal-grid" id="cal-grid"></div>
         </div>
-        <p class="sub-copy" id="cal-summary" style="margin-bottom: 18px;">
-          Minggu, 13 Desember 2026. Aku hitung mundur sampai hari H ya!
-        </p>
+        <p class="sub-copy" id="cal-summary" style="margin-bottom: 18px;">Minggu, 13 Desember 2026. Aku hitung mundur sampai hari H ya!</p>
         <div class="action-row">
-          <a class="btn-pill-pink" id="link-google-cal" href="#" target="_blank" rel="noopener">
-            + Google Calendar
-          </a>
-          <button class="btn-pill-dark" id="btn-apple-ics" type="button">
-            + Apple Calendar (.ics)
-          </button>
+          <a class="btn-pill-pink" id="link-google-cal" href="#" target="_blank" rel="noopener">+ Google Calendar</a>
+          <button class="btn-pill-dark" id="btn-apple-ics" type="button">+ Apple Calendar (.ics)</button>
         </div>
         <button class="link-subtle" id="btn-back-ticket" type="button">← Kembali ke Date Pass</button>
       </section>
@@ -1281,114 +596,49 @@
 
   <script>
     /* =====================================================================
-       KONFIGURASI MUDAH
+       KONFIGURASI MUDAH — ISI FOTO FLOATING DI SINI!
     ===================================================================== */
     const CONFIG = {
       WEB3FORMS_ACCESS_KEY: "d6375a27-95a3-40a5-a14e-d41f416c8a92",
       EVENT_YEAR: 2026,
       EVENT_MONTH: 12,
-      EVENT_DAY: 13
+      EVENT_DAY: 13,
+
+      // Masukkan nama file foto di GitHub (misal "foto1.jpg") atau link Catbox di sini:
+      FLOATING_PHOTOS: [
+        // "foto1.jpg",
+        // "foto2.jpg",
+        // "foto3.jpg",
+        // "foto4.jpg"
+      ]
     };
 
     /* =====================================================================
-       DAFTAR RESTORAN UTAMA
+       DAFTAR RESTORAN UTAMA (9 OPSI)
     ===================================================================== */
     const RESTAURANTS = [
-      {
-        id: "gyukaku",
-        name: "Gyu-Kaku",
-        emoji: "🔥",
-        loc: "MKG 5 • Lantai 3",
-        tagline: "Japanese BBQ, seru panggang bareng",
-        broth: ["kering"],
-        style: ["interactive"],
-        craving: ["jepang", "heavy"],
-        desc: "Makan besar yang hangat dan interaktif sambil memanggang daging favorit bersama sebagai penutup sempurna."
-      },
-      {
-        id: "solaria",
-        name: "Solaria",
-        emoji: "🍛",
-        loc: "Summarecon Mall Kelapa Gading",
-        tagline: "Comfort food, bisa kuah maupun goreng",
-        broth: ["kuah", "kering"],
-        style: ["served"],
-        craving: ["comfort", "light", "heavy"],
-        desc: "Pilihan paling santai dan akrab dengan banyak menu favorit—dari nasi goreng, kwetiau, sampai hidangan kuah hangat."
-      },
-      {
-        id: "sushitei",
-        name: "Sushi Tei",
-        emoji: "🍣",
-        loc: "MKG 2 / MKG 3",
-        tagline: "Sushi segar & menu Jepang lengkap",
-        broth: ["kering", "kuah"],
-        style: ["served"],
-        craving: ["jepang", "light"],
-        desc: "Menikmati sushi segar, sashimi, dan roll favorit dengan suasana hangat yang bikin obrolan makin betah."
-      },
-      {
-        id: "seirockya",
-        name: "Seirock-Ya Ramen",
-        emoji: "🍜",
-        loc: "Summarecon Mall Kelapa Gading",
-        tagline: "Ramen kuah toripaitan gurih & kental",
-        broth: ["kuah"],
-        style: ["served"],
-        craving: ["jepang", "comfort", "heavy"],
-        desc: "Semangkuk ramen hangat dengan kuah kaldu ayam gurih yang bikin lelah jalan seharian langsung hilang."
-      },
-      {
-        id: "kimukatsu",
-        name: "Kimukatsu",
-        emoji: "🍤",
-        loc: "MKG 3",
-        tagline: "Katsu berlapis super crispy & juicy",
-        broth: ["kering"],
-        style: ["served"],
-        craving: ["jepang", "heavy"],
-        desc: "Katsu renyah berlapis dengan aneka isian keju atau garlic yang gurih, pas buat isi ulang tenaga."
-      },
-      {
-        id: "pepperlunch",
-        name: "Pepper Lunch",
-        emoji: "🍳",
-        loc: "MKG 3",
-        tagline: "Sizzling hotplate & pepper rice hangat",
-        broth: ["kering"],
-        style: ["interactive"],
-        craving: ["jepang", "comfort", "heavy"],
-        desc: "Sensasi mengaduk daging, nasi, mentega, dan saus di atas hotplate panas yang langsung bikin lapar."
-      }
+      { id: "gyukaku", name: "Gyu-Kaku", emoji: "🔥", loc: "MKG 5 • Lantai 3", tagline: "Japanese BBQ, seru panggang bareng", broth: ["kering"], style: ["interactive"], craving: ["jepang", "heavy"] },
+      { id: "kintan", name: "Kintan Buffet", emoji: "🥩", loc: "MKG 3", tagline: "All you can eat Japanese BBQ yang mantap", broth: ["kering"], style: ["interactive"], craving: ["jepang", "heavy"] },
+      { id: "solaria", name: "Solaria", emoji: "🍛", loc: "Summarecon Mall Kelapa Gading", tagline: "Comfort food, bisa kuah maupun goreng", broth: ["kuah", "kering"], style: ["served"], craving: ["comfort", "light", "heavy"] },
+      { id: "rempahbistro", name: "Rempah Bistro", emoji: "🌶️", loc: "Summarecon Mall Kelapa Gading", tagline: "Masakan Nusantara kaya rempah & akrab", broth: ["kuah", "kering"], style: ["served"], craving: ["comfort", "heavy"] },
+      { id: "phobaba", name: "Pho Ba Ba", emoji: "🍲", loc: "Summarecon Mall Kelapa Gading", tagline: "Pho Vietnam kuah kaldu hangat & segar", broth: ["kuah"], style: ["served"], craving: ["comfort", "light"] },
+      { id: "sushitei", name: "Sushi Tei", emoji: "🍣", loc: "MKG 2 / MKG 3", tagline: "Sushi segar & menu Jepang lengkap", broth: ["kering", "kuah"], style: ["served"], craving: ["jepang", "light"] },
+      { id: "seirockya", name: "Seirock-Ya Ramen", emoji: "🍜", loc: "Summarecon Mall Kelapa Gading", tagline: "Ramen kuah toripaitan gurih & kental", broth: ["kuah"], style: ["served"], craving: ["jepang", "comfort", "heavy"] },
+      { id: "kimukatsu", name: "Kimukatsu", emoji: "🍤", loc: "MKG 3", tagline: "Katsu berlapis super crispy & juicy", broth: ["kering"], style: ["served"], craving: ["jepang", "heavy"] },
+      { id: "pepperlunch", name: "Pepper Lunch", emoji: "🍳", loc: "MKG 3", tagline: "Sizzling hotplate & pepper rice hangat", broth: ["kering"], style: ["interactive"], craving: ["jepang", "comfort", "heavy"] }
     ];
 
     /* =====================================================================
        STATE & NAVIGATION
     ===================================================================== */
     const state = {
-      startTime: "12:30",
-      brothPref: null,
-      stylePref: null,
-      cravingPref: null,
-      restaurant: RESTAURANTS[0],
-      showAllResto: false,
-      packOpened: false,
-      history: ["step-ask"]
+      startTime: "12:30", brothPref: null, stylePref: null, cravingPref: null,
+      restaurant: RESTAURANTS[0], showAllResto: false, packOpened: false, history: ["step-ask"]
     };
-
     const stepProgress = {
-      "step-ask": 12,
-      "step-yaas": 22,
-      "step-time": 34,
-      "step-food-q1": 48,
-      "step-food-q2": 60,
-      "step-food-q3": 72,
-      "step-food-pick": 82,
-      "step-finale": 92,
-      "step-itinerary": 98,
-      "step-calendar": 100
+      "step-ask": 12, "step-yaas": 22, "step-time": 34, "step-food-q1": 48, "step-food-q2": 60,
+      "step-food-q3": 72, "step-food-pick": 82, "step-finale": 92, "step-itinerary": 98, "step-calendar": 100
     };
-
     const progressFill = document.getElementById("progress-fill");
     const backBtn = document.getElementById("back-btn");
 
@@ -1396,59 +646,34 @@
       document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
       const target = document.getElementById(stepId);
       if (target) target.classList.add("active");
-
-      if (pushHistory && state.history[state.history.length - 1] !== stepId) {
-        state.history.push(stepId);
-      }
-
+      if (pushHistory && state.history[state.history.length - 1] !== stepId) state.history.push(stepId);
       progressFill.style.width = (stepProgress[stepId] || 12) + "%";
-      const hideBack = stepId === "step-ask" || stepId === "step-yaas";
-      backBtn.classList.toggle("hidden", hideBack);
+      backBtn.classList.toggle("hidden", stepId === "step-ask" || stepId === "step-yaas");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     backBtn.addEventListener("click", () => {
       if (state.history.length > 1) {
         state.history.pop();
         let prev = state.history[state.history.length - 1];
-        if (prev === "step-yaas" && state.history.length > 1) {
-          state.history.pop();
-          prev = state.history[state.history.length - 1];
-        }
+        if (prev === "step-yaas" && state.history.length > 1) { state.history.pop(); prev = state.history[state.history.length - 1]; }
         goToStep(prev, false);
       }
     });
 
-    /* =====================================================================
-       1. DODGING "NO" BUTTON
-    ===================================================================== */
+    /* 1. DODGING NO BUTTON */
     const btnYes = document.getElementById("btn-yes");
     const btnNo = document.getElementById("btn-no");
-    const dodgeLines = [
-      "Eaaakkk",
-      "Dihh nolak?",
-      "Wleee wkkwk",
-      "Yakin nih? 🥺",
-      "Nggak bisa diklik 😜",
-      "Klik Yes sih neng!"
-    ];
-
+    const dodgeLines = ["Eaaakkk", "Dihh nolak?", "Wleee wkkwk", "Yakin nih? 🥺", "Nggak bisa diklik 😜", "Klik Yes sih neng!"];
     let dodgeCount = 0;
 
     function dodgeNoButton(e) {
       if (e) e.preventDefault();
       btnNo.textContent = dodgeLines[dodgeCount % dodgeLines.length];
       dodgeCount++;
-
-      const growScale = Math.min(1 + dodgeCount * 0.08, 1.38);
-      btnYes.style.setProperty("--grow", growScale);
-
+      btnYes.style.setProperty("--grow", Math.min(1 + dodgeCount * 0.08, 1.38));
       const maxX = Math.min(window.innerWidth * 0.24, 105);
-      const randX = (Math.random() * 2 - 1) * maxX;
-      const randY = 10 + Math.random() * 78;
-      btnNo.style.transform = `translate(${randX.toFixed(0)}px, ${randY.toFixed(0)}px)`;
+      btnNo.style.transform = `translate(${((Math.random() * 2 - 1) * maxX).toFixed(0)}px, ${(10 + Math.random() * 78).toFixed(0)}px)`;
     }
-
     btnNo.addEventListener("mouseenter", dodgeNoButton);
     btnNo.addEventListener("touchstart", dodgeNoButton, { passive: false });
     btnNo.addEventListener("click", dodgeNoButton);
@@ -1457,14 +682,10 @@
       ensureAudioStarted();
       launchConfetti();
       goToStep("step-yaas");
-      setTimeout(() => {
-        goToStep("step-time");
-      }, 2200);
+      setTimeout(() => goToStep("step-time"), 2200);
     });
 
-    /* =====================================================================
-       2. TIME SELECTION (Preset + Manual Input)
-    ===================================================================== */
+    /* 2. TIME SELECTION */
     const customTimeBox = document.getElementById("custom-time-box");
     const customTimeToggle = document.getElementById("btn-custom-time-toggle");
     const customTimeInput = document.getElementById("custom-time-input");
@@ -1479,49 +700,27 @@
         setTimeout(() => goToStep("step-food-q1"), 220);
       });
     });
-
     customTimeToggle.addEventListener("click", () => {
       document.querySelectorAll("#time-options .opt-card").forEach(b => b.classList.remove("selected"));
       customTimeToggle.classList.add("selected");
       customTimeBox.classList.add("open");
       customTimeInput.focus();
     });
-
     customTimeConfirm.addEventListener("click", () => {
-      if (!customTimeInput.value) {
-        customTimeInput.focus();
-        return;
-      }
+      if (!customTimeInput.value) { customTimeInput.focus(); return; }
       state.startTime = customTimeInput.value;
       goToStep("step-food-q1");
     });
 
-    /* =====================================================================
-       3. MAIN COURSE 3-STEP DECISION FLOW
-    ===================================================================== */
+    /* 3. MAIN COURSE QUIZ */
     document.querySelectorAll("#step-food-q1 .opt-card").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.brothPref = btn.dataset.broth;
-        state.showAllResto = false;
-        goToStep("step-food-q2");
-      });
+      btn.addEventListener("click", () => { state.brothPref = btn.dataset.broth; state.showAllResto = false; goToStep("step-food-q2"); });
     });
-
     document.querySelectorAll("#food-q2-options .opt-card").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.stylePref = btn.dataset.style;
-        state.showAllResto = false;
-        goToStep("step-food-q3");
-      });
+      btn.addEventListener("click", () => { state.stylePref = btn.dataset.style; state.showAllResto = false; goToStep("step-food-q3"); });
     });
-
     document.querySelectorAll("#food-q3-options .opt-card").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.cravingPref = btn.dataset.craving;
-        state.showAllResto = false;
-        renderRestaurantChoices();
-        goToStep("step-food-pick");
-      });
+      btn.addEventListener("click", () => { state.cravingPref = btn.dataset.craving; state.showAllResto = false; renderRestaurantChoices(); goToStep("step-food-pick"); });
     });
 
     const restoGrid = document.getElementById("restaurant-grid");
@@ -1530,7 +729,6 @@
 
     function getFilteredRestaurants() {
       if (state.showAllResto) return RESTAURANTS;
-
       const scored = RESTAURANTS.map(r => {
         let score = 0;
         if (state.brothPref && r.broth.includes(state.brothPref)) score += 3;
@@ -1538,32 +736,21 @@
         if (state.cravingPref && r.craving.includes(state.cravingPref)) score += 2;
         return { r, score };
       }).sort((a, b) => b.score - a.score);
-
       const topScore = scored[0].score;
-      const matched = scored.filter(item => item.score >= Math.max(topScore - 1, 3)).map(item => item.r);
-      return matched.length >= 2 ? matched.slice(0, 4) : scored.slice(0, 2).map(item => item.r);
+      const matched = scored.filter(i => i.score >= Math.max(topScore - 1, 3)).map(i => i.r);
+      return matched.length >= 2 ? matched.slice(0, 4) : scored.slice(0, 2).map(i => i.r);
     }
 
     function renderRestaurantChoices() {
       const list = getFilteredRestaurants();
       restoGrid.innerHTML = "";
-      foodPickSub.textContent = state.showAllResto
-        ? "Semua opsi restoran utama di MKG:"
-        : "Pilihan yang paling cocok sama jawabanmu tadi:";
-      toggleAllRestoBtn.textContent = state.showAllResto
-        ? "Tampilkan sesuai rekomendasi tadi"
-        : `Lihat semua ${RESTAURANTS.length} opsi restoran`;
-
+      foodPickSub.textContent = state.showAllResto ? "Semua opsi restoran utama di MKG:" : "Pilihan yang paling cocok sama jawabanmu tadi:";
+      toggleAllRestoBtn.textContent = state.showAllResto ? "Tampilkan sesuai rekomendasi tadi" : `Lihat semua ${RESTAURANTS.length} opsi restoran`;
       list.forEach(r => {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "opt-card";
-        card.innerHTML = `
-          <span class="opt-emoji">${r.emoji}</span>
-          <span class="opt-title">${r.name}</span>
-          <span class="opt-sub">${r.tagline}</span>
-          <span class="opt-tag">📍 ${r.loc}</span>
-        `;
+        card.innerHTML = `<span class="opt-emoji">${r.emoji}</span><span class="opt-title">${r.name}</span><span class="opt-sub">${r.tagline}</span><span class="opt-tag">📍 ${r.loc}</span>`;
         card.addEventListener("click", () => {
           state.restaurant = r;
           buildFinaleAndRoute();
@@ -1574,205 +761,42 @@
         restoGrid.appendChild(card);
       });
     }
+    toggleAllRestoBtn.addEventListener("click", () => { state.showAllResto = !state.showAllResto; renderRestaurantChoices(); });
 
-    toggleAllRestoBtn.addEventListener("click", () => {
-      state.showAllResto = !state.showAllResto;
-      renderRestaurantChoices();
-    });
-
-    /* =====================================================================
-       4. DYNAMIC TIMELINE & POKEMON TCG UNBOXING ITINERARY (6 STOPS)
-    ===================================================================== */
-    function parseTimeToMins(hhmm) {
-      const [h, m] = hhmm.split(":").map(Number);
-      return h * 60 + m;
-    }
-
-    function formatMins(totalMins) {
-      const h = Math.floor(totalMins / 60) % 24;
-      const m = totalMins % 60;
-      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-    }
+    /* 4. ITINERARY & POKEMON TCG UNBOXING */
+    const parseTimeToMins = hhmm => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+    const formatMins = t => `${String(Math.floor(t / 60) % 24).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 
     function buildDynamicStops() {
       const start = parseTimeToMins(state.startTime);
-      const compact = start >= 15 * 60;
-      const durations = compact
-        ? [40, 35, 30, 65, 25, 85]
-        : [50, 45, 35, 75, 30, 90];
+      const durations = start >= 15 * 60 ? [40, 35, 30, 65, 25, 85] : [50, 45, 35, 75, 30, 90];
       const gaps = [10, 10, 5, 5, 10, 0];
-
       const templates = [
-        {
-          cardNo: "01/06",
-          rarity: "STARTER ★",
-          holo: false,
-          scene: "oven",
-          place: "The Butter House",
-          loc: "Gafoy Kelapa Gading • Ground Floor",
-          desc: "Pemanasan santai di awal kencan dengan kopi & pastry hangat sebelum mulai menjelajah MKG."
-        },
-        {
-          cardNo: "02/06",
-          rarity: "COZY ✦",
-          holo: false,
-          scene: "book",
-          place: "Lintas Bookstore",
-          loc: "MKG 1",
-          desc: "Jeda tenang di tengah rak buku buat ngobrol santai soal minat dan bacaan masing-masing."
-        },
-        {
-          cardNo: "03/06",
-          rarity: "EXPLORE ✦",
-          holo: false,
-          scene: "perfume",
-          place: "Sociolla/Sephora/Apapun yang mau dikunjungin",
-          loc: "MKG 3 • Lantai 2",
-          desc: "Bebas window shopping, lihat-lihat skincare, atau coba tester parfum bareng sebelum lanjut main."
-        },
-        {
-          cardNo: "04/06",
-          rarity: "HOLO RARE ★★",
-          holo: true,
-          scene: "arcade",
-          place: "Timezone (Arcade)",
-          loc: "MKG 3 • Lantai 2 / Lantai 3",
-          desc: "Momen puncak keseruan! Adu skor main mesin arcade, claw machine, dan abadikan momen di photobox."
-        },
-        {
-          cardNo: "05/06",
-          rarity: "REFRESH ✦",
-          holo: false,
-          scene: "froyo",
-          place: "Sour Sally",
-          loc: "MKG 3 • Lantai 3 (Dekat Food Court)",
-          desc: "Frozen yogurt dingin dan segar buat cooling down sejenak setelah puas main di Timezone."
-        },
-        {
-          cardNo: "06/06",
-          rarity: "SECRET RARE 👑",
-          holo: true,
-          scene: "dinner",
-          place: state.restaurant.name,
-          loc: state.restaurant.loc,
-          desc: state.restaurant.desc
-        }
+        { cardNo: "01/06", rarity: "STARTER ★", holo: false, scene: "oven", place: "The Butter House/Wheels Coffee Roasters", loc: "Gafoy Kelapa Gading • Ground Floor" },
+        { cardNo: "02/06", rarity: "COZY ✦", holo: false, scene: "book", place: "Lintas Bookstore", loc: "MKG 1" },
+        { cardNo: "03/06", rarity: "EXPLORE ✦", holo: false, scene: "perfume", place: "Sociolla/Sephora/Apapun yang mau dikunjungin", loc: "MKG 3 • Lantai 2" },
+        { cardNo: "04/06", rarity: "HOLO RARE ★★", holo: true, scene: "arcade", place: "Timezone (Arcade)", loc: "MKG 3 • Lantai 2 / Lantai 3" },
+        { cardNo: "05/06", rarity: "REFRESH ✦", holo: false, scene: "froyo", place: "Sour Sally", loc: "MKG 3 • Lantai 3 (Dekat Food Court)" },
+        { cardNo: "06/06", rarity: "SECRET RARE 👑", holo: true, scene: "dinner", place: state.restaurant.name, loc: state.restaurant.loc }
       ];
-
       let cursor = start;
       return templates.map((item, idx) => {
-        const s = cursor;
-        const e = cursor + durations[idx];
+        const s = cursor, e = cursor + durations[idx];
         cursor = e + gaps[idx];
-        const isLast = idx === templates.length - 1;
-        return {
-          ...item,
-          startMins: s,
-          endMins: e,
-          timeLabel: isLast ? `${formatMins(s)} WIB – Selesai` : `${formatMins(s)} – ${formatMins(e)} WIB`
-        };
+        return { ...item, startMins: s, endMins: e, timeLabel: idx === templates.length - 1 ? `${formatMins(s)} WIB – Selesai` : `${formatMins(s)} – ${formatMins(e)} WIB` };
       });
     }
 
     const SVG_SCENES = {
-      oven: `
-        <svg viewBox="0 0 220 110" fill="none">
-          <rect x="52" y="24" width="116" height="72" rx="8" fill="#EFE4D2" stroke="#221E1B" stroke-width="2"/>
-          <rect x="64" y="38" width="92" height="46" rx="4" fill="#3B2E26" stroke="#221E1B" stroke-width="1.8"/>
-          <rect class="oven-glow" x="66" y="40" width="88" height="42" rx="3" fill="#E5984B" fill-opacity="0.5"/>
-          <g class="anim-part croissant">
-            <path d="M84 70 C88 54, 132 54, 136 70 C132 76, 88 76, 84 70 Z" fill="#D98A3C" stroke="#221E1B" stroke-width="1.8"/>
-            <path d="M98 59 C100 65, 100 70, 98 74 M110 57 C110 64, 110 70, 110 75 M122 59 C120 65, 120 70, 122 74" stroke="#221E1B" stroke-width="1.5" stroke-linecap="round"/>
-          </g>
-          <path class="anim-part steam" d="M95 24 Q91 15 96 8" stroke="#B44332" stroke-width="1.8" stroke-linecap="round"/>
-          <path class="anim-part steam steam-2" d="M110 22 Q115 13 110 5" stroke="#C4913B" stroke-width="1.8" stroke-linecap="round"/>
-          <path class="anim-part steam steam-3" d="M125 24 Q121 15 126 8" stroke="#B44332" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="72" cy="31" r="2.5" fill="#B44332"/>
-          <circle cx="82" cy="31" r="2.5" fill="#221E1B"/>
-          <circle cx="148" cy="31" r="2.5" fill="#221E1B"/>
-        </svg>`,
-      book: `
-        <svg viewBox="0 0 220 110" fill="none">
-          <g class="anim-part book-wrap">
-            <path d="M48 30 Q79 22 110 32 L110 86 Q79 78 48 86 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="2"/>
-            <path d="M172 30 Q141 22 110 32 L110 86 Q141 78 172 86 Z" fill="#FAF4E8" stroke="#221E1B" stroke-width="2"/>
-            <line x1="60" y1="46" x2="98" y2="46" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
-            <line x1="60" y1="56" x2="94" y2="56" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
-            <line x1="60" y1="66" x2="96" y2="66" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
-            <line x1="122" y1="46" x2="160" y2="46" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
-            <line x1="122" y1="56" x2="154" y2="56" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
-            <path d="M110 32 L110 92 L116 86 L122 92 L122 32" fill="#B44332"/>
-          </g>
-        </svg>`,
-      perfume: `
-        <svg viewBox="0 0 220 110" fill="none">
-          <rect x="66" y="42" width="52" height="52" rx="10" fill="#F3D8D0" stroke="#221E1B" stroke-width="2"/>
-          <rect x="76" y="54" width="32" height="24" rx="2" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.5"/>
-          <line x1="82" y1="64" x2="102" y2="64" stroke="#B44332" stroke-width="2" stroke-linecap="round"/>
-          <line x1="86" y1="70" x2="98" y2="70" stroke="#221E1B" stroke-width="1.6" stroke-linecap="round"/>
-          <path class="bottle-glint" d="M74 48 L74 84" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
-          <rect x="84" y="32" width="16" height="10" fill="#C4913B" stroke="#221E1B" stroke-width="1.8"/>
-          <rect x="87" y="23" width="10" height="9" rx="2" fill="#221E1B"/>
-          <circle cx="99" cy="27" r="2" fill="#B44332"/>
-          <g class="anim-part mist">
-            <circle cx="114" cy="26" r="2.2" fill="#B44332"/>
-            <circle cx="126" cy="20" r="2.8" fill="#C4913B"/>
-            <circle cx="128" cy="31" r="2.2" fill="#B44332"/>
-            <circle cx="142" cy="16" r="3" fill="#E39045"/>
-            <circle cx="144" cy="27" r="2.4" fill="#B44332"/>
-            <circle cx="140" cy="37" r="2" fill="#C4913B"/>
-          </g>
-        </svg>`,
-      arcade: `
-        <svg viewBox="0 0 220 110" fill="none">
-          <path d="M74 16 L146 16 L152 62 L152 96 L68 96 L68 62 Z" fill="#3B243E" stroke="#221E1B" stroke-width="2"/>
-          <rect x="78" y="20" width="64" height="11" rx="2" fill="#FF789A" stroke="#221E1B" stroke-width="1.5"/>
-          <text x="110" y="28" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" font-weight="700" fill="#FFFDF8">ARCADE</text>
-          <rect x="78" y="35" width="64" height="30" rx="3" fill="#18121E" stroke="#221E1B" stroke-width="1.6"/>
-          <rect class="screen-glow" x="81" y="38" width="58" height="24" rx="2" fill="#59D2FE" fill-opacity="0.28"/>
-          <circle cx="96" cy="49" r="3.5" fill="#FF789A"/>
-          <rect x="108" y="45" width="8" height="8" rx="1.5" fill="#E5B263"/>
-          <circle cx="126" cy="51" r="3" fill="#9EE6B8"/>
-          <path d="M68 68 L152 68 L146 77 L74 77 Z" fill="#EFE4D2" stroke="#221E1B" stroke-width="1.6"/>
-          <g class="anim-part joystick">
-            <line x1="90" y1="72" x2="90" y2="62" stroke="#221E1B" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="90" cy="60" r="3.5" fill="#B44332" stroke="#221E1B" stroke-width="1.4"/>
-          </g>
-          <circle cx="114" cy="72" r="3" fill="#FF789A" stroke="#221E1B" stroke-width="1.3"/>
-          <circle cx="126" cy="72" r="3" fill="#E5B263" stroke="#221E1B" stroke-width="1.3"/>
-          <rect x="102" y="83" width="16" height="8" rx="1.5" fill="#221E1B"/>
-          <circle cx="107" cy="87" r="1.4" fill="#FF789A"/>
-        </svg>`,
-      froyo: `
-        <svg viewBox="0 0 220 110" fill="none">
-          <g class="anim-part froyo-cup">
-            <path d="M84 58 C84 44, 136 44, 136 58 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/>
-            <path d="M90 48 C90 36, 130 36, 130 48 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/>
-            <path d="M98 39 C102 24, 118 24, 122 39 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/>
-            <line x1="126" y1="46" x2="142" y2="28" stroke="#55634B" stroke-width="3" stroke-linecap="round"/>
-            <path d="M82 58 L138 58 L130 92 L90 92 Z" fill="#55634B" stroke="#221E1B" stroke-width="2"/>
-            <circle cx="110" cy="75" r="7" fill="#F5EFE4"/>
-            <circle cx="102" cy="38" r="3" fill="#B44332"/>
-            <circle cx="116" cy="43" r="3" fill="#C4913B"/>
-            <circle cx="110" cy="30" r="2.8" fill="#B44332"/>
-          </g>
-        </svg>`,
-      dinner: `
-        <svg viewBox="0 0 220 110" fill="none">
-          <path class="anim-part grill-smoke" d="M88 46 Q82 32 90 18" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/>
-          <path class="anim-part grill-smoke smoke-2" d="M110 42 Q116 28 108 14" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/>
-          <path class="anim-part grill-smoke" d="M132 46 Q126 32 134 18" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M56 64 L164 64 C160 88, 140 94, 110 94 C80 94, 60 88, 56 64 Z" fill="#221E1B"/>
-          <path class="anim-part ember" d="M80 64 Q86 48 92 64 Q102 44 110 64 Q118 44 128 64 Q134 48 140 64 Z" fill="#D95338"/>
-          <path class="anim-part ember" d="M92 64 Q100 52 108 64 Q116 52 124 64 Z" fill="#F2B14B"/>
-          <ellipse cx="110" cy="64" rx="54" ry="8" fill="#EFE4D2" fill-opacity="0.35" stroke="#221E1B" stroke-width="2"/>
-          <rect x="80" y="56" width="24" height="10" rx="5" fill="#9E4332" stroke="#221E1B" stroke-width="1.6"/>
-          <rect x="114" y="55" width="26" height="10" rx="5" fill="#B4533C" stroke="#221E1B" stroke-width="1.6"/>
-        </svg>`
+      oven: `<svg viewBox="0 0 220 110" fill="none"><rect x="52" y="24" width="116" height="72" rx="8" fill="#EFE4D2" stroke="#221E1B" stroke-width="2"/><rect x="64" y="38" width="92" height="46" rx="4" fill="#3B2E26" stroke="#221E1B" stroke-width="1.8"/><rect class="oven-glow" x="66" y="40" width="88" height="42" rx="3" fill="#E5984B" fill-opacity="0.5"/><g class="anim-part croissant"><path d="M84 70 C88 54, 132 54, 136 70 C132 76, 88 76, 84 70 Z" fill="#D98A3C" stroke="#221E1B" stroke-width="1.8"/><path d="M98 59 C100 65, 100 70, 98 74 M110 57 C110 64, 110 70, 110 75 M122 59 C120 65, 120 70, 122 74" stroke="#221E1B" stroke-width="1.5" stroke-linecap="round"/></g><path class="anim-part steam" d="M95 24 Q91 15 96 8" stroke="#B44332" stroke-width="1.8" stroke-linecap="round"/><path class="anim-part steam steam-2" d="M110 22 Q115 13 110 5" stroke="#C4913B" stroke-width="1.8" stroke-linecap="round"/><path class="anim-part steam steam-3" d="M125 24 Q121 15 126 8" stroke="#B44332" stroke-width="1.8" stroke-linecap="round"/><circle cx="72" cy="31" r="2.5" fill="#B44332"/><circle cx="82" cy="31" r="2.5" fill="#221E1B"/><circle cx="148" cy="31" r="2.5" fill="#221E1B"/></svg>`,
+      book: `<svg viewBox="0 0 220 110" fill="none"><g class="anim-part book-wrap"><path d="M48 30 Q79 22 110 32 L110 86 Q79 78 48 86 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="2"/><path d="M172 30 Q141 22 110 32 L110 86 Q141 78 172 86 Z" fill="#FAF4E8" stroke="#221E1B" stroke-width="2"/><line x1="60" y1="46" x2="98" y2="46" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="56" x2="94" y2="56" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="66" x2="96" y2="66" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/><line x1="122" y1="46" x2="160" y2="46" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/><line x1="122" y1="56" x2="154" y2="56" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/><path d="M110 32 L110 92 L116 86 L122 92 L122 32" fill="#B44332"/></g></svg>`,
+      perfume: `<svg viewBox="0 0 220 110" fill="none"><rect x="66" y="42" width="52" height="52" rx="10" fill="#F3D8D0" stroke="#221E1B" stroke-width="2"/><rect x="76" y="54" width="32" height="24" rx="2" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.5"/><line x1="82" y1="64" x2="102" y2="64" stroke="#B44332" stroke-width="2" stroke-linecap="round"/><line x1="86" y1="70" x2="98" y2="70" stroke="#221E1B" stroke-width="1.6" stroke-linecap="round"/><path class="bottle-glint" d="M74 48 L74 84" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/><rect x="84" y="32" width="16" height="10" fill="#C4913B" stroke="#221E1B" stroke-width="1.8"/><rect x="87" y="23" width="10" height="9" rx="2" fill="#221E1B"/><circle cx="99" cy="27" r="2" fill="#B44332"/><g class="anim-part mist"><circle cx="114" cy="26" r="2.2" fill="#B44332"/><circle cx="126" cy="20" r="2.8" fill="#C4913B"/><circle cx="128" cy="31" r="2.2" fill="#B44332"/><circle cx="142" cy="16" r="3" fill="#E39045"/><circle cx="144" cy="27" r="2.4" fill="#B44332"/><circle cx="140" cy="37" r="2" fill="#C4913B"/></g></svg>`,
+      arcade: `<svg viewBox="0 0 220 110" fill="none"><path d="M74 16 L146 16 L152 62 L152 96 L68 96 L68 62 Z" fill="#3B243E" stroke="#221E1B" stroke-width="2"/><rect x="78" y="20" width="64" height="11" rx="2" fill="#FF789A" stroke="#221E1B" stroke-width="1.5"/><text x="110" y="28" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" font-weight="700" fill="#FFFDF8">ARCADE</text><rect x="78" y="35" width="64" height="30" rx="3" fill="#18121E" stroke="#221E1B" stroke-width="1.6"/><rect class="screen-glow" x="81" y="38" width="58" height="24" rx="2" fill="#59D2FE" fill-opacity="0.28"/><circle cx="96" cy="49" r="3.5" fill="#FF789A"/><rect x="108" y="45" width="8" height="8" rx="1.5" fill="#E5B263"/><circle cx="126" cy="51" r="3" fill="#9EE6B8"/><path d="M68 68 L152 68 L146 77 L74 77 Z" fill="#EFE4D2" stroke="#221E1B" stroke-width="1.6"/><g class="anim-part joystick"><line x1="90" y1="72" x2="90" y2="62" stroke="#221E1B" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="60" r="3.5" fill="#B44332" stroke="#221E1B" stroke-width="1.4"/></g><circle cx="114" cy="72" r="3" fill="#FF789A" stroke="#221E1B" stroke-width="1.3"/><circle cx="126" cy="72" r="3" fill="#E5B263" stroke="#221E1B" stroke-width="1.3"/><rect x="102" y="83" width="16" height="8" rx="1.5" fill="#221E1B"/><circle cx="107" cy="87" r="1.4" fill="#FF789A"/></svg>`,
+      froyo: `<svg viewBox="0 0 220 110" fill="none"><g class="anim-part froyo-cup"><path d="M84 58 C84 44, 136 44, 136 58 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/><path d="M90 48 C90 36, 130 36, 130 48 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/><path d="M98 39 C102 24, 118 24, 122 39 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/><line x1="126" y1="46" x2="142" y2="28" stroke="#55634B" stroke-width="3" stroke-linecap="round"/><path d="M82 58 L138 58 L130 92 L90 92 Z" fill="#55634B" stroke="#221E1B" stroke-width="2"/><circle cx="110" cy="75" r="7" fill="#F5EFE4"/><circle cx="102" cy="38" r="3" fill="#B44332"/><circle cx="116" cy="43" r="3" fill="#C4913B"/><circle cx="110" cy="30" r="2.8" fill="#B44332"/></g></svg>`,
+      dinner: `<svg viewBox="0 0 220 110" fill="none"><path class="anim-part grill-smoke" d="M88 46 Q82 32 90 18" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/><path class="anim-part grill-smoke smoke-2" d="M110 42 Q116 28 108 14" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/><path class="anim-part grill-smoke" d="M132 46 Q126 32 134 18" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/><path d="M56 64 L164 64 C160 88, 140 94, 110 94 C80 94, 60 88, 56 64 Z" fill="#221E1B"/><path class="anim-part ember" d="M80 64 Q86 48 92 64 Q102 44 110 64 Q118 44 128 64 Q134 48 140 64 Z" fill="#D95338"/><path class="anim-part ember" d="M92 64 Q100 52 108 64 Q116 52 124 64 Z" fill="#F2B14B"/><ellipse cx="110" cy="64" rx="54" ry="8" fill="#EFE4D2" fill-opacity="0.35" stroke="#221E1B" stroke-width="2"/><rect x="80" y="56" width="24" height="10" rx="5" fill="#9E4332" stroke="#221E1B" stroke-width="1.6"/><rect x="114" y="55" width="26" height="10" rx="5" fill="#B4533C" stroke="#221E1B" stroke-width="1.6"/></svg>`
     };
 
     let currentStops = [];
-
     const packStage = document.getElementById("pack-stage");
     const boosterPack = document.getElementById("booster-pack");
     const packFlash = document.getElementById("pack-flash");
@@ -1788,21 +812,10 @@
         el.style.animationDelay = `${idx * 0.11}s`;
         el.innerHTML = `
           <div class="tcg-inner">
-            <div class="tcg-head">
-              <span class="tcg-rarity">${stop.rarity}</span>
-              <span>${stop.timeLabel}</span>
-            </div>
-            <div class="tcg-stage scene-${stop.scene}">
-              ${SVG_SCENES[stop.scene]}
-              <span class="tcg-card-num">CARD ${stop.cardNo}</span>
-            </div>
-            <div class="tcg-body">
-              <div class="tcg-place">${stop.place}</div>
-              <span class="tcg-loc">📍 ${stop.loc}</span>
-              <p class="tcg-desc">${stop.desc}</p>
-            </div>
-          </div>
-        `;
+            <div class="tcg-head"><span class="tcg-rarity">${stop.rarity}</span><span>${stop.timeLabel}</span></div>
+            <div class="tcg-stage scene-${stop.scene}">${SVG_SCENES[stop.scene]}<span class="tcg-card-num">CARD ${stop.cardNo}</span></div>
+            <div class="tcg-body"><div class="tcg-place">${stop.place}</div><span class="tcg-loc">📍 ${stop.loc}</span></div>
+          </div>`;
         routeList.appendChild(el);
       });
     }
@@ -1819,69 +832,37 @@
     function unboxBoosterPack() {
       if (state.packOpened || boosterPack.classList.contains("ripping")) return;
       boosterPack.classList.add("ripping");
-
-      setTimeout(() => {
-        packFlash.classList.remove("active");
-        void packFlash.offsetWidth;
-        packFlash.classList.add("active");
-        launchConfetti();
-      }, 320);
-
+      setTimeout(() => { packFlash.classList.remove("active"); void packFlash.offsetWidth; packFlash.classList.add("active"); launchConfetti(); }, 320);
       setTimeout(() => {
         state.packOpened = true;
         packStage.classList.add("opened");
         renderTcgCards();
         routeList.classList.add("revealed");
         replayUnboxBtn.style.display = "inline-block";
-        itinerarySub.textContent = "6 kartu itinerary berhasil dibuka! Ini perkiraan urutan jalan kita:";
+        itinerarySub.textContent = "Kira-kira gini itinerarynya yaa, ecin. Gak saklek kok, mau ngalor ngidul jg aman";
       }, 720);
     }
 
     boosterPack.addEventListener("click", unboxBoosterPack);
-    boosterPack.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        unboxBoosterPack();
-      }
-    });
-
-    replayUnboxBtn.addEventListener("click", () => {
-      resetPackView();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    boosterPack.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); unboxBoosterPack(); } });
+    replayUnboxBtn.addEventListener("click", () => { resetPackView(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
     function buildFinaleAndRoute() {
       currentStops = buildDynamicStops();
-      const first = currentStops[0];
-      const last = currentStops[currentStops.length - 1];
-
+      const first = currentStops[0], last = currentStops[currentStops.length - 1];
       document.getElementById("pass-time").textContent = `${formatMins(first.startMins)} WIB – Selesai`;
       document.getElementById("pass-dinner").textContent = `${state.restaurant.name} (${state.restaurant.loc})`;
-
-      if (state.packOpened) {
-        renderTcgCards();
-      }
-
+      if (state.packOpened) renderTcgCards();
       setupCalendarLinks(first.startMins, last.endMins);
     }
 
-    document.getElementById("btn-open-itinerary").addEventListener("click", () => {
-      goToStep("step-itinerary");
-    });
+    document.getElementById("btn-open-itinerary").addEventListener("click", () => goToStep("step-itinerary"));
+    document.getElementById("btn-back-from-itinerary").addEventListener("click", () => goToStep("step-finale", false));
 
-    document.getElementById("btn-back-from-itinerary").addEventListener("click", () => {
-      goToStep("step-finale", false);
-    });
-
-    /* =====================================================================
-       5. ONLINE SUBMISSION (WEB3FORMS)
-    ===================================================================== */
+    /* 5. WEB3FORMS SUBMISSION */
     async function submitChoicesOnline() {
       const statusEl = document.getElementById("sync-status");
-      if (!CONFIG.WEB3FORMS_ACCESS_KEY) {
-        statusEl.textContent = "";
-        return;
-      }
+      if (!CONFIG.WEB3FORMS_ACCESS_KEY) { statusEl.textContent = ""; return; }
       statusEl.textContent = "Menyimpan pilihanmu untuk Erdef...";
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
@@ -1901,132 +882,62 @@
           })
         });
         const data = await res.json();
-        statusEl.textContent = data.success
-          ? "✓ Pilihanmu sudah otomatis tersimpan untuk Erdef!"
-          : "";
-      } catch (err) {
-        statusEl.textContent = "";
-      }
+        statusEl.textContent = data.success ? "✓ Pilihanmu sudah otomatis tersimpan untuk Erdef!" : "";
+      } catch (err) { statusEl.textContent = ""; }
     }
 
-    /* =====================================================================
-       6. ADD TO CALENDAR (VISUAL DEC 2026 + GOOGLE CALENDAR + APPLE .ICS)
-    ===================================================================== */
-    function renderDecember2026Calendar() {
+    /* 6. CALENDAR */
+    (function renderDecember2026Calendar() {
       const grid = document.getElementById("cal-grid");
-      grid.innerHTML = "";
-      ["M", "T", "W", "T", "F", "S", "S"].forEach(d => {
-        const h = document.createElement("div");
-        h.className = "cal-day-head";
-        h.textContent = d;
-        grid.appendChild(h);
-      });
-
-      const empty = document.createElement("div");
-      empty.className = "cal-cell empty";
-      grid.appendChild(empty);
-
+      ["M", "T", "W", "T", "F", "S", "S"].forEach(d => { const h = document.createElement("div"); h.className = "cal-day-head"; h.textContent = d; grid.appendChild(h); });
+      const empty = document.createElement("div"); empty.className = "cal-cell empty"; grid.appendChild(empty);
       for (let day = 1; day <= 31; day++) {
         const cell = document.createElement("div");
         cell.className = "cal-cell" + (day === 13 ? " highlight" : "");
         cell.textContent = day;
         grid.appendChild(cell);
       }
-    }
-    renderDecember2026Calendar();
+    })();
 
     function setupCalendarLinks(startMins, endMins) {
       const startStr = formatMins(startMins);
-      document.getElementById("cal-summary").innerHTML =
-        `Sudah siap dicatat: <strong>Minggu, 13 Des 2026, ${startStr} WIB – Selesai</strong>. Main course di <strong>${state.restaurant.name}</strong>. See you there!`;
-
-      const title = `Main ke Gading`;
-      const location = `Summarecon Mall Kelapa Gading (Start: The Butter House, Gafoy)`;
-      const details =
-        `Rute Minggu, 13 Desember 2026:\n` +
-        currentStops.map(s => `- ${s.timeLabel}: ${s.place} (${s.loc})`).join("\n");
-
+      document.getElementById("cal-summary").innerHTML = `Sudah siap dicatat: <strong>Minggu, 13 Des 2026, ${startStr} WIB – Selesai</strong>. Main course di <strong>${state.restaurant.name}</strong>. See you there!`;
+      const title = "Main ke Gading";
+      const location = "Summarecon Mall Kelapa Gading (Start: The Butter House / Wheels Coffee Roasters, Gafoy)";
+      const details = "Rute Minggu, 13 Desember 2026:\n" + currentStops.map(s => `- ${s.timeLabel}: ${s.place} (${s.loc})`).join("\n");
       const pad2 = n => String(n).padStart(2, "0");
-      const safeEndMins = Math.min(endMins, 23 * 60 + 55);
+      const safeEnd = Math.min(endMins, 23 * 60 + 55);
       const gStart = `20261213T${pad2(Math.floor(startMins / 60))}${pad2(startMins % 60)}00`;
-      const gEnd = `20261213T${pad2(Math.floor(safeEndMins / 60))}${pad2(safeEndMins % 60)}00`;
-
-      const gUrl =
-        `https://calendar.google.com/calendar/render?action=TEMPLATE` +
-        `&text=${encodeURIComponent(title)}` +
-        `&dates=${gStart}/${gEnd}` +
-        `&ctz=Asia/Jakarta` +
-        `&location=${encodeURIComponent(location)}` +
-        `&details=${encodeURIComponent(details)}`;
-
-      document.getElementById("link-google-cal").href = gUrl;
+      const gEnd = `20261213T${pad2(Math.floor(safeEnd / 60))}${pad2(safeEnd % 60)}00`;
+      document.getElementById("link-google-cal").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${gStart}/${gEnd}&ctz=Asia/Jakarta&location=${encodeURIComponent(location)}&details=${encodeURIComponent(details)}`;
 
       document.getElementById("btn-apple-ics").onclick = () => {
-        const toUtcStamp = minsWib => {
-          const utcMins = minsWib - 7 * 60;
-          const day = utcMins < 0 ? 12 : 13;
-          const norm = ((utcMins % 1440) + 1440) % 1440;
-          const h = Math.floor(norm / 60);
-          const m = norm % 60;
-          return `202612${pad2(day)}T${pad2(h)}${pad2(m)}00Z`;
-        };
-        const escIcs = txt => txt.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-        const icsContent = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//ErdefEcin//DateInvite//ID",
-          "BEGIN:VEVENT",
-          `UID:date-13122026-erdef-ecin@mkg`,
-          `DTSTAMP:${toUtcStamp(startMins)}`,
-          `DTSTART:${toUtcStamp(startMins)}`,
-          `DTEND:${toUtcStamp(safeEndMins)}`,
-          `SUMMARY:${escIcs(title)}`,
-          `LOCATION:${escIcs(location)}`,
-          `DESCRIPTION:${escIcs(details)}`,
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const toUtc = m => { const u = m - 420, d = u < 0 ? 12 : 13, n = ((u % 1440) + 1440) % 1440; return `202612${pad2(d)}T${pad2(Math.floor(n / 60))}${pad2(n % 60)}00Z`; };
+        const esc = t => t.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ErdefEcin//DateInvite//ID", "BEGIN:VEVENT", "UID:date-13122026-erdef-ecin@mkg", `DTSTAMP:${toUtc(startMins)}`, `DTSTART:${toUtc(startMins)}`, `DTEND:${toUtc(safeEnd)}`, `SUMMARY:${esc(title)}`, `LOCATION:${esc(location)}`, `DESCRIPTION:${esc(details)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
         const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
+        link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
         link.download = "Main-ke-Gading-13Dec2026.ics";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
       };
     }
-
     document.getElementById("btn-open-cal").addEventListener("click", () => goToStep("step-calendar"));
     document.getElementById("btn-back-ticket").addEventListener("click", () => goToStep("step-finale", false));
 
-    /* =====================================================================
-       7. LIVE COUNTDOWN TIMER
-    ===================================================================== */
+    /* 7. COUNTDOWN */
     function updateCountdown() {
-      const targetIso = `2026-12-13T${state.startTime}:00+07:00`;
-      const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff / 3600000) % 24);
-      const m = Math.floor((diff / 60000) % 60);
-      const s = Math.floor((diff / 1000) % 60);
+      const diff = Math.max(0, new Date(`2026-12-13T${state.startTime}:00+07:00`).getTime() - Date.now());
       const pad = n => String(n).padStart(2, "0");
-      document.getElementById("finale-countdown").textContent = `${d}D ${pad(h)}:${pad(m)}:${pad(s)}`;
+      document.getElementById("finale-countdown").textContent = `${Math.floor(diff / 86400000)}D ${pad(Math.floor((diff / 3600000) % 24))}:${pad(Math.floor((diff / 60000) % 60))}:${pad(Math.floor((diff / 1000) % 60))}`;
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* =====================================================================
-       8. LOOPING AUDIO (Default ON + Auto-Start on First Gesture + Toggle)
-    ===================================================================== */
+    /* 8. AUDIO */
     const bgAudio = document.getElementById("bg-music");
     const audioToggleBtn = document.getElementById("audio-toggle");
     const audioLabel = document.getElementById("audio-label");
-
-    let userWantsMusic = true;
-    let isAudioActive = false;
-    let synthCtx = null;
-    let synthTimer = null;
+    let userWantsMusic = true, isAudioActive = false, synthCtx = null, synthTimer = null;
 
     function startFallbackSynth() {
       if (synthTimer || !userWantsMusic) return;
@@ -2034,110 +945,47 @@
       if (!AudioCtx) return;
       synthCtx = synthCtx || new AudioCtx();
       if (synthCtx.state === "suspended") synthCtx.resume();
-
-      const chords = [
-        [261.63, 329.63, 392.00, 493.88],
-        [220.00, 261.63, 329.63, 392.00],
-        [174.61, 220.00, 261.63, 329.63],
-        [196.00, 246.94, 293.66, 392.00]
-      ];
+      const chords = [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392]];
       let step = 0;
-
       const playChord = () => {
         if (!userWantsMusic || !synthCtx) return;
         const now = synthCtx.currentTime;
-        const notes = chords[step % chords.length];
-        step++;
-        notes.forEach((freq, i) => {
-          const osc = synthCtx.createOscillator();
-          const gain = synthCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
+        chords[step++ % chords.length].forEach((freq, i) => {
+          const osc = synthCtx.createOscillator(), gain = synthCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
           gain.gain.setValueAtTime(0.0001, now + i * 0.08);
           gain.gain.exponentialRampToValueAtTime(0.028, now + i * 0.08 + 0.35);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.7);
-          osc.connect(gain);
-          gain.connect(synthCtx.destination);
-          osc.start(now + i * 0.08);
-          osc.stop(now + 2.8);
+          osc.connect(gain); gain.connect(synthCtx.destination);
+          osc.start(now + i * 0.08); osc.stop(now + 2.8);
         });
       };
-
-      playChord();
-      synthTimer = setInterval(playChord, 2800);
-      isAudioActive = true;
+      playChord(); synthTimer = setInterval(playChord, 2800); isAudioActive = true;
     }
-
-    function stopFallbackSynth() {
-      if (synthTimer) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-      }
-    }
-
-    function setAudioUI(on) {
-      audioToggleBtn.classList.toggle("playing", on);
-      audioLabel.textContent = on ? "Music: On" : "Music: Off";
-    }
-
+    function stopFallbackSynth() { if (synthTimer) { clearInterval(synthTimer); synthTimer = null; } }
+    function setAudioUI(on) { audioToggleBtn.classList.toggle("playing", on); audioLabel.textContent = on ? "Music: On" : "Music: Off"; }
     function ensureAudioStarted() {
       if (!userWantsMusic || isAudioActive) return;
       bgAudio.volume = 0.45;
-      const playPromise = bgAudio.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            isAudioActive = true;
-            setAudioUI(true);
-          })
-          .catch(() => {});
-      }
+      const p = bgAudio.play();
+      if (p !== undefined) p.then(() => { isAudioActive = true; setAudioUI(true); }).catch(() => {});
     }
-
     window.addEventListener("load", ensureAudioStarted);
-
     ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
-      document.addEventListener(evt, (e) => {
+      document.addEventListener(evt, e => {
         if (e.target.closest("#audio-toggle")) return;
         if (userWantsMusic && !isAudioActive) {
           bgAudio.volume = 0.45;
-          bgAudio.play()
-            .then(() => {
-              isAudioActive = true;
-              setAudioUI(true);
-            })
-            .catch(() => {
-              startFallbackSynth();
-              setAudioUI(true);
-            });
+          bgAudio.play().then(() => { isAudioActive = true; setAudioUI(true); }).catch(() => { startFallbackSynth(); setAudioUI(true); });
         }
       }, { passive: true });
     });
-
     audioToggleBtn.addEventListener("click", () => {
-      if (userWantsMusic) {
-        userWantsMusic = false;
-        isAudioActive = false;
-        bgAudio.pause();
-        stopFallbackSynth();
-        setAudioUI(false);
-      } else {
-        userWantsMusic = true;
-        setAudioUI(true);
-        bgAudio.volume = 0.45;
-        bgAudio.play()
-          .then(() => {
-            isAudioActive = true;
-          })
-          .catch(() => {
-            startFallbackSynth();
-          });
-      }
+      if (userWantsMusic) { userWantsMusic = false; isAudioActive = false; bgAudio.pause(); stopFallbackSynth(); setAudioUI(false); }
+      else { userWantsMusic = true; setAudioUI(true); bgAudio.volume = 0.45; bgAudio.play().then(() => { isAudioActive = true; }).catch(() => startFallbackSynth()); }
     });
 
-    /* =====================================================================
-       9. AMBIENT HEARTS & CONFETTI
-    ===================================================================== */
+    /* 9. AMBIENT HEARTS, FLOATING PHOTOS & CONFETTI */
     const heartsWrap = document.getElementById("ambient-hearts");
     for (let i = 0; i < 14; i++) {
       const s = document.createElement("span");
@@ -2149,42 +997,46 @@
       heartsWrap.appendChild(s);
     }
 
+    if (CONFIG.FLOATING_PHOTOS.length > 0) {
+      const slots = [4, 15, 76, 86, 9, 81]; // Fokus di sisi kiri & kanan agar terlihat jelas di samping kartu
+      const totalPhotos = Math.max(CONFIG.FLOATING_PHOTOS.length, 6);
+      for (let i = 0; i < totalPhotos; i++) {
+        const src = CONFIG.FLOATING_PHOTOS[i % CONFIG.FLOATING_PHOTOS.length];
+        const wrap = document.createElement("div");
+        wrap.className = "floating-photo";
+        const size = 64 + Math.floor(Math.random() * 24);
+        const rotStart = (Math.random() * 18 - 9).toFixed(1);
+        const rotEnd = (Math.random() * 18 - 9).toFixed(1);
+        wrap.style.setProperty("--size", size + "px");
+        wrap.style.setProperty("--rot-start", rotStart + "deg");
+        wrap.style.setProperty("--rot-end", rotEnd + "deg");
+        wrap.style.left = (slots[i % slots.length] + (Math.random() * 4 - 2)) + "vw";
+        wrap.style.animationDuration = (15 + Math.random() * 9).toFixed(1) + "s";
+        wrap.style.animationDelay = (i * 2.6).toFixed(1) + "s";
+        wrap.innerHTML = `<img src="${src}" alt="" loading="lazy" />`;
+        heartsWrap.appendChild(wrap);
+      }
+    }
+
     function launchConfetti() {
-      const canvas = document.getElementById("confetti-canvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const canvas = document.getElementById("confetti-canvas"), ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
       const colors = ["#FF789A", "#FFA3BA", "#E5B263", "#FFF7EE", "#C084FC"];
       const particles = Array.from({ length: 85 }, () => ({
-        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
-        y: canvas.height * 0.42,
-        vx: (Math.random() - 0.5) * 11,
-        vy: Math.random() * -11 - 4,
-        size: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 12,
-        life: 1
+        x: canvas.width / 2 + (Math.random() - 0.5) * 160, y: canvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 11, vy: Math.random() * -11 - 4,
+        size: Math.random() * 6 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360, vRot: (Math.random() - 0.5) * 12, life: 1
       }));
-
       function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let alive = false;
         particles.forEach(p => {
           if (p.life <= 0) return;
-          alive = true;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.28;
-          p.rot += p.vRot;
-          p.life -= 0.012;
-          ctx.save();
-          ctx.globalAlpha = Math.max(p.life, 0);
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-          ctx.restore();
+          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vRot; p.life -= 0.012;
+          ctx.save(); ctx.globalAlpha = Math.max(p.life, 0); ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180); ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6); ctx.restore();
         });
         if (alive) requestAnimationFrame(animate);
         else ctx.clearRect(0, 0, canvas.width, canvas.height);
