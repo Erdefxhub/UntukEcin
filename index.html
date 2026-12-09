@@ -135,7 +135,7 @@
     }
     .progress-fill {
       height: 100%;
-      width: 14%;
+      width: 12%;
       background: linear-gradient(90deg, #FF789A, #FFB4C8);
       border-radius: 0 4px 4px 0;
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -241,8 +241,8 @@
     .sub-copy {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 24px;
-      max-width: 340px;
+      margin-bottom: 22px;
+      max-width: 350px;
       line-height: 1.5;
     }
     .date-pill-fixed {
@@ -259,14 +259,15 @@
       margin-bottom: 16px;
     }
 
-    /* Step 1: Yes / Dodging No Buttons */
+    /* Step 1: Yes / Dodging No Buttons (Ruang khusus di bawah teks) */
     .btn-row {
       position: relative;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       gap: 14px;
-      min-height: 68px;
+      min-height: 145px;
+      padding-top: 8px;
       width: 100%;
     }
     .btn-yes {
@@ -288,9 +289,9 @@
     .btn-yes:hover { box-shadow: 0 10px 30px rgba(255, 117, 151, 0.55); }
 
     .btn-no {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
+      background: #2A1E2D;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 13px 26px;
       border-radius: 999px;
       font-family: inherit;
@@ -302,6 +303,7 @@
       z-index: 3;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
 
     /* YAAS Celebration Step */
@@ -372,6 +374,46 @@
       color: var(--pink-soft);
     }
 
+    /* Custom Manual Time Box */
+    .custom-time-box {
+      display: none;
+      width: 100%;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 120, 154, 0.08);
+      border: 1px solid rgba(255, 120, 154, 0.35);
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: rise 0.35s ease both;
+    }
+    .custom-time-box.open { display: flex; }
+    .custom-time-label {
+      font-size: 0.82rem;
+      color: var(--pink-soft);
+      font-weight: 600;
+    }
+    .custom-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .time-input {
+      background: rgba(19, 13, 20, 0.9);
+      border: 1px solid var(--pink);
+      color: var(--text-main);
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color-scheme: dark;
+      outline: none;
+    }
+
     .link-subtle {
       margin-top: 16px;
       background: none;
@@ -392,7 +434,7 @@
       color: var(--cream-ink);
       border-radius: 16px;
       display: grid;
-      grid-template-columns: 106px 1fr;
+      grid-template-columns: 102px 1fr;
       position: relative;
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
       margin-bottom: 18px;
@@ -431,7 +473,7 @@
       font-weight: 700;
     }
     .pass-right {
-      padding: 15px 16px;
+      padding: 15px 15px;
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -446,14 +488,14 @@
     }
     .pass-row {
       display: grid;
-      grid-template-columns: 56px 1fr;
+      grid-template-columns: 82px 1fr;
       gap: 6px;
       align-items: baseline;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
     .pass-key {
       font-family: 'Space Mono', monospace;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: var(--cream-muted);
       text-transform: uppercase;
     }
@@ -527,31 +569,33 @@
       margin-bottom: 12px;
     }
 
-    /* MYSTERY ROUTE DRAWER */
-    .route-toggle-btn {
+    /* ITINERARY PAGE BUTTON & LIST */
+    .route-nav-btn {
       width: 100%;
       background: rgba(255, 247, 238, 0.06);
       border: 1px dashed rgba(255, 163, 186, 0.45);
       color: var(--pink-soft);
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: 14px;
       font-family: 'Space Mono', monospace;
       font-size: 0.76rem;
       cursor: pointer;
-      margin-top: 6px;
-      transition: background 0.2s ease;
+      margin-top: 4px;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-    .route-toggle-btn:hover { background: rgba(255, 120, 154, 0.12); }
+    .route-nav-btn:hover {
+      background: rgba(255, 120, 154, 0.12);
+      transform: translateY(-1px);
+    }
 
-    .route-drawer {
+    .route-list {
       width: 100%;
-      margin-top: 16px;
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 14px;
       text-align: left;
+      margin-bottom: 18px;
     }
-    .route-drawer.open { display: flex; }
 
     .mini-stop {
       background: var(--cream-paper);
@@ -766,7 +810,8 @@
     @keyframes flareUp { 50% { transform: scaleY(1.4); opacity: 1; } 100% { transform: scaleY(1.2); opacity: 0.9; } }
 
     @media (max-width: 420px) {
-      .date-pass { grid-template-columns: 92px 1fr; }
+      .date-pass { grid-template-columns: 88px 1fr; }
+      .pass-row { grid-template-columns: 74px 1fr; font-size: 0.75rem; }
       .steps-wrap { padding: 10px 18px 28px; }
     }
   </style>
@@ -775,14 +820,14 @@
   <div class="ambient-hearts" id="ambient-hearts"></div>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Looping Background Audio (Direct Catbox MP3) -->
-  <audio id="bg-music" loop preload="auto">
+  <!-- Looping Background Audio (Default On + Auto-start on First Interaction) -->
+  <audio id="bg-music" loop autoplay preload="auto">
     <source src="https://files.catbox.moe/vpkfn8.mp3" type="audio/mpeg" />
   </audio>
 
-  <button class="audio-pill" id="audio-toggle" type="button">
+  <button class="audio-pill playing" id="audio-toggle" type="button">
     <span class="audio-dot"></span>
-    <span id="audio-label">Music: Off</span>
+    <span id="audio-label">Music: On</span>
   </button>
 
   <main class="app-shell">
@@ -823,14 +868,14 @@
             alt="Bubu Dudu Yaas"
           />
         </div>
-        <p class="sub-copy">Pilih mau aku ke kost kamu jam berapa &amp; preferensi tempat makan maneh ya! Jangan bilang terserah atau gatau.</p>
+        <p class="sub-copy">U have to answer some question first...</p>
       </section>
 
-      <!-- STEP 3: CHOOSE START TIME (Fixed Date: 13 Dec 2026) -->
+      <!-- STEP 3: CHOOSE START TIME (Fixed Date: 13 Dec 2026 + Manual Option) -->
       <section class="step" id="step-time" data-step="3">
         <span class="date-pill-fixed">📅 Minggu, 13 Desember 2026</span>
         <h2 class="serif-heading">Enaknya jam berapa?</h2>
-        <p class="sub-copy">Aku ke kost kamu dulu abis itu kita naik GoCar, mau jalan jam berapa—biar kamu bisa milih</p>
+        <p class="sub-copy">Plannya aku ke kost kamu sekalian nitip tas gym, abis itu kita naik Taxii, mau aku sampe sana jam berapa?—biar kamu punya spare waktu siap-siap</p>
         <div class="grid-2" id="time-options">
           <button class="opt-card center" data-time="11:00" type="button">
             <span class="opt-emoji">☀️</span>
@@ -847,19 +892,27 @@
             <span class="opt-title">13:30 WIB</span>
             <span class="opt-sub">Sore dikit</span>
           </button>
-          <button class="opt-card center" data-time="15:00" type="button">
-            <span class="opt-emoji">🌇</span>
-            <span class="opt-title">15:00 WIB</span>
-            <span class="opt-sub">Sore</span>
+          <button class="opt-card center" id="btn-custom-time-toggle" type="button">
+            <span class="opt-emoji">⏰</span>
+            <span class="opt-title">Pilih Sendiri</span>
+            <span class="opt-sub">Isi jam bebas</span>
           </button>
+        </div>
+
+        <div class="custom-time-box" id="custom-time-box">
+          <label class="custom-time-label" for="custom-time-input">Pilih jam yang kamu mau (WIB):</label>
+          <div class="custom-time-row">
+            <input class="time-input" id="custom-time-input" type="time" value="15:00" />
+            <button class="btn-pill-pink" id="btn-custom-time-confirm" type="button">Lanjut →</button>
+          </div>
         </div>
       </section>
 
-      <!-- STEP 4: FOOD THIS OR THAT (Q1: KUAH VS NON-KUAH) -->
+      <!-- STEP 4: MAIN COURSE Q1 (1/3) -->
       <section class="step" id="step-food-q1" data-step="4">
-        <span class="date-pill-fixed">🍽️ Main Course Picker • 1/2</span>
+        <span class="date-pill-fixed">🍽️ Main Course • 1/3</span>
         <h2 class="serif-heading">Untuk makan utamanya, lagi pengen yang gimana?</h2>
-        <p class="sub-copy">Jawab cepat buat bantu mengerucutkan tempat makan utama kita nanti.</p>
+        <p class="sub-copy">Which one u prefer ade ecin, buat konteks tambahan, kita bakal ada some activitiesnya sebelum main course</p>
         <div class="grid-2">
           <button class="opt-card" data-broth="kuah" type="button">
             <span class="opt-emoji">🍜</span>
@@ -872,39 +925,67 @@
             <span class="opt-sub">Panggang, hotplate, sushi segar, atau katsu renyah</span>
           </button>
         </div>
-        <button class="link-subtle" id="btn-show-all-early" type="button">Langsung lihat semua pilihan restoran →</button>
       </section>
 
-      <!-- STEP 5: FOOD THIS OR THAT (Q2: VIBE / STYLE) -->
+      <!-- STEP 5: MAIN COURSE Q2 (2/3) -->
       <section class="step" id="step-food-q2" data-step="5">
-        <span class="date-pill-fixed">🍽️ Main Course Picker • 2/2</span>
-        <h2 class="serif-heading">Pilih vibe makan yang paling menggoda:</h2>
-        <p class="sub-copy">Satu langkah lagi sebelum menentukan destinasi makan utama!</p>
+        <span class="date-pill-fixed">🍽️ Main Course • 2/3</span>
+        <h2 class="serif-heading">Habis aktivitas seru, enaknya gaya makan yang mana?</h2>
+        <p class="sub-copy">Pilih suasana makan yang paling pas sama energimu nanti.</p>
         <div class="grid-1" id="food-q2-options">
-          <button class="opt-card" data-vibe="sizzling" type="button">
-            <span class="opt-emoji">🥩</span>
-            <span class="opt-title">Panggang / Sizzling Panas</span>
-            <span class="opt-sub">Seru masak bareng di meja atau hotplate mendesis</span>
+          <button class="opt-card" data-style="interactive" type="button">
+            <span class="opt-emoji">🍳</span>
+            <span class="opt-title">Seru Masak / Sizzling Panas</span>
+            <span class="opt-sub">Panggang daging bareng di meja atau aduk hotplate mendesis</span>
           </button>
-          <button class="opt-card" data-vibe="crispy-fresh" type="button">
-            <span class="opt-emoji">🍣</span>
-            <span class="opt-title">Segar, Crispy, atau Comfort Food</span>
-            <span class="opt-sub">Sushi fresh, katsu renyah, atau menu rumahan favorit</span>
+          <button class="opt-card" data-style="served" type="button">
+            <span class="opt-emoji">🥢</span>
+            <span class="opt-title">Tinggal Santap Santai</span>
+            <span class="opt-sub">Duduk manis, pesan, langsung nikmati sambil ngobrol santai</span>
           </button>
         </div>
       </section>
 
-      <!-- STEP 6: FINAL RESTAURANT PICK -->
-      <section class="step" id="step-food-pick" data-step="6">
-        <span class="date-pill-fixed">✨ Rekomendasi Buat Kamu</span>
+      <!-- STEP 6: MAIN COURSE Q3 (3/3) -->
+      <section class="step" id="step-food-q3" data-step="6">
+        <span class="date-pill-fixed">🍽️ Main Course • 3/3</span>
+        <h2 class="serif-heading">Kalau soal rasa &amp; porsi, lagi ngidam yang gimana?</h2>
+        <p class="sub-copy">Satu pertanyaan terakhir biar rekomendasinya makin pas!</p>
+        <div class="grid-2" id="food-q3-options">
+          <button class="opt-card" data-craving="jepang" type="button">
+            <span class="opt-emoji">🇯🇵</span>
+            <span class="opt-title">Japanese Vibes</span>
+            <span class="opt-sub">BBQ, ramen, sushi, katsu, atau pepper rice</span>
+          </button>
+          <button class="opt-card" data-craving="comfort" type="button">
+            <span class="opt-emoji">🍛</span>
+            <span class="opt-title">Comfort Food</span>
+            <span class="opt-sub">Menu akrab &amp; rumahan yang pasti masuk</span>
+          </button>
+          <button class="opt-card" data-craving="light" type="button">
+            <span class="opt-emoji">🍣</span>
+            <span class="opt-title">Segar / Sharing</span>
+            <span class="opt-sub">Nggak terlalu berat, enak buat cicip bareng</span>
+          </button>
+          <button class="opt-card" data-craving="heavy" type="button">
+            <span class="opt-emoji">🥩</span>
+            <span class="opt-title">Gurih &amp; Puas</span>
+            <span class="opt-sub">Porsi mantap buat isi ulang tenaga penuh</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 7: FINAL RESTAURANT PICK -->
+      <section class="step" id="step-food-pick" data-step="7">
+        <span class="date-pill-fixed">🍽️ Main Course • Rekomendasi</span>
         <h2 class="serif-heading">Pilih tempat makan utamanya!</h2>
-        <p class="sub-copy" id="food-pick-sub">Ini pilihan yang paling pas sama seleramu tadi:</p>
+        <p class="sub-copy" id="food-pick-sub">Pilihan yang paling cocok sama jawabanmu tadi:</p>
         <div class="grid-2" id="restaurant-grid"></div>
         <button class="link-subtle" id="btn-toggle-all-resto" type="button">Lihat semua opsi restoran</button>
       </section>
 
-      <!-- STEP 7: FINALE — IT'S A DATE! -->
-      <section class="step" id="step-finale" data-step="7">
+      <!-- STEP 8: FINALE — IT'S A DATE! -->
+      <section class="step" id="step-finale" data-step="8">
         <h2 class="serif-heading" style="margin-bottom: 16px;">It's a date!</h2>
 
         <div class="date-pass">
@@ -932,10 +1013,10 @@
             </div>
             <div class="pass-row">
               <span class="pass-key">WHERE</span>
-              <span class="pass-val">Gafoy → MKG 1, 3, 5</span>
+              <span class="pass-val">Gafoy &amp; MKG</span>
             </div>
             <div class="pass-row">
-              <span class="pass-key">DINNER</span>
+              <span class="pass-key">MAIN COURSE</span>
               <span class="pass-val" id="pass-dinner">—</span>
             </div>
           </div>
@@ -952,14 +1033,22 @@
 
         <div class="sync-status" id="sync-status"></div>
 
-        <button class="route-toggle-btn" id="btn-toggle-route" type="button">
-          🎟️ Ini Itinerary singkatnya (Tap to open)
+        <button class="route-nav-btn" id="btn-open-itinerary" type="button">
+          🎟️ Ini Itinerary singkatnya (Tap to open) →
         </button>
-        <div class="route-drawer" id="route-drawer"></div>
       </section>
 
-      <!-- STEP 8: ADD TO CALENDAR VIEW -->
-      <section class="step" id="step-calendar" data-step="8">
+      <!-- STEP 9: SEPARATE ITINERARY PAGE -->
+      <section class="step" id="step-itinerary" data-step="9">
+        <span class="date-pill-fixed">🎟️ Gafoy &amp; MKG Route</span>
+        <h2 class="serif-heading">Itinerary Singkat Kita</h2>
+        <p class="sub-copy">Klik setiap kartu untuk melihat animasi &amp; membuka kejutan tiap titiknya!</p>
+        <div class="route-list" id="route-list"></div>
+        <button class="btn-pill-dark" id="btn-back-from-itinerary" type="button">← Kembali ke Date Pass</button>
+      </section>
+
+      <!-- STEP 10: ADD TO CALENDAR VIEW -->
+      <section class="step" id="step-calendar" data-step="10">
         <div class="cal-box">
           <div class="cal-kicker">ADDING TO YOUR CALENDAR</div>
           <div class="cal-month">December 2026</div>
@@ -994,7 +1083,7 @@
     };
 
     /* =====================================================================
-       DAFTAR RESTORAN UTAMA
+       DAFTAR RESTORAN UTAMA (Mendukung 3 Pertanyaan)
     ===================================================================== */
     const RESTAURANTS = [
       {
@@ -1004,7 +1093,8 @@
         loc: "MKG 5 • Lantai 3",
         tagline: "Japanese BBQ, seru panggang bareng",
         broth: ["kering"],
-        vibe: ["sizzling"],
+        style: ["interactive"],
+        craving: ["jepang", "heavy"],
         desc: "Makan besar yang hangat dan interaktif sambil memanggang daging favorit bersama sebagai penutup sempurna.",
         mission: "Tentukan siapa yang resmi jadi 'Head Chef' pemanggang daging terbaik malam ini!"
       },
@@ -1015,7 +1105,8 @@
         loc: "Summarecon Mall Kelapa Gading",
         tagline: "Comfort food, bisa kuah maupun goreng",
         broth: ["kuah", "kering"],
-        vibe: ["crispy-fresh"],
+        style: ["served"],
+        craving: ["comfort", "light", "heavy"],
         desc: "Pilihan paling santai dan akrab dengan banyak menu favorit—dari nasi goreng, kwetiau, sampai hidangan kuah hangat.",
         mission: "Pesan dua menu berbeda lalu saling tukeran untuk dicicip bareng!"
       },
@@ -1026,7 +1117,8 @@
         loc: "MKG 2 / MKG 3",
         tagline: "Sushi segar & menu Jepang lengkap",
         broth: ["kering", "kuah"],
-        vibe: ["crispy-fresh"],
+        style: ["served"],
+        craving: ["jepang", "light"],
         desc: "Menikmati sushi segar, sashimi, dan roll favorit dengan suasana hangat yang bikin obrolan makin betah.",
         mission: "Masing-masing pilih 1 menu sushi rahasia dari conveyor/menu buat pasangan cicipi."
       },
@@ -1037,7 +1129,8 @@
         loc: "Summarecon Mall Kelapa Gading",
         tagline: "Ramen kuah toripaitan gurih & kental",
         broth: ["kuah"],
-        vibe: ["kuah"],
+        style: ["served"],
+        craving: ["jepang", "comfort", "heavy"],
         desc: "Semangkuk ramen hangat dengan kuah kaldu ayam gurih yang bikin lelah jalan seharian langsung hilang.",
         mission: "Pilih level kekentalan kuah dan bandingkan rasa kuah kalian berdua!"
       },
@@ -1048,7 +1141,8 @@
         loc: "MKG 3",
         tagline: "Katsu berlapis super crispy & juicy",
         broth: ["kering"],
-        vibe: ["crispy-fresh"],
+        style: ["served"],
+        craving: ["jepang", "heavy"],
         desc: "Katsu renyah berlapis dengan aneka isian keju atau garlic yang gurih, ditambah sesi mengulek wijen bareng sebelum makan.",
         mission: "Adu siapa yang paling rapi dan wangi saat mengulek wijen saus katsunya!"
       },
@@ -1059,7 +1153,8 @@
         loc: "MKG 3",
         tagline: "Sizzling hotplate & pepper rice hangat",
         broth: ["kering"],
-        vibe: ["sizzling"],
+        style: ["interactive"],
+        craving: ["jepang", "comfort", "heavy"],
         desc: "Sensasi mengaduk daging, nasi, mentega, dan saus di atas hotplate panas yang langsung bikin lapar.",
         mission: "Aduk hotplate sampai matang sempurna tanpa ada sebutir nasi pun yang loncat keluar!"
       }
@@ -1071,20 +1166,23 @@
     const state = {
       startTime: "12:30",
       brothPref: null,
-      vibePref: null,
+      stylePref: null,
+      cravingPref: null,
       restaurant: RESTAURANTS[0],
       showAllResto: false,
       history: ["step-ask"]
     };
 
     const stepProgress = {
-      "step-ask": 14,
-      "step-yaas": 26,
-      "step-time": 42,
-      "step-food-q1": 58,
-      "step-food-q2": 72,
-      "step-food-pick": 84,
-      "step-finale": 95,
+      "step-ask": 12,
+      "step-yaas": 22,
+      "step-time": 34,
+      "step-food-q1": 48,
+      "step-food-q2": 60,
+      "step-food-q3": 72,
+      "step-food-pick": 82,
+      "step-finale": 92,
+      "step-itinerary": 98,
       "step-calendar": 100
     };
 
@@ -1100,7 +1198,7 @@
         state.history.push(stepId);
       }
 
-      progressFill.style.width = (stepProgress[stepId] || 15) + "%";
+      progressFill.style.width = (stepProgress[stepId] || 12) + "%";
       const hideBack = stepId === "step-ask" || stepId === "step-yaas";
       backBtn.classList.toggle("hidden", hideBack);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1119,7 +1217,7 @@
     });
 
     /* =====================================================================
-       1. DODGING "NO" BUTTON
+       1. DODGING "NO" BUTTON (Hanya bergerak di area bawah, bebas tumpuk teks)
     ===================================================================== */
     const btnYes = document.getElementById("btn-yes");
     const btnNo = document.getElementById("btn-no");
@@ -1139,13 +1237,13 @@
       btnNo.textContent = dodgeLines[dodgeCount % dodgeLines.length];
       dodgeCount++;
 
-      const growScale = Math.min(1 + dodgeCount * 0.09, 1.45);
+      const growScale = Math.min(1 + dodgeCount * 0.08, 1.38);
       btnYes.style.setProperty("--grow", growScale);
 
-      const maxX = Math.min(window.innerWidth * 0.28, 125);
-      const maxY = 120;
+      // Bergerak hanya ke samping & ke bawah (Y selalu >= 8px agar tidak naik menimpa teks deskripsi)
+      const maxX = Math.min(window.innerWidth * 0.24, 105);
       const randX = (Math.random() * 2 - 1) * maxX;
-      const randY = (Math.random() * 2 - 1) * maxY;
+      const randY = 10 + Math.random() * 78;
       btnNo.style.transform = `translate(${randX.toFixed(0)}px, ${randY.toFixed(0)}px)`;
     }
 
@@ -1154,54 +1252,70 @@
     btnNo.addEventListener("click", dodgeNoButton);
 
     btnYes.addEventListener("click", () => {
-      startAudioOnFirstAction();
+      ensureAudioStarted();
       launchConfetti();
       goToStep("step-yaas");
       setTimeout(() => {
         goToStep("step-time");
-      }, 2600);
+      }, 2200);
     });
 
     /* =====================================================================
-       2. TIME SELECTION
+       2. TIME SELECTION (Preset + Manual Input)
     ===================================================================== */
-    document.querySelectorAll("#time-options .opt-card").forEach(btn => {
+    const customTimeBox = document.getElementById("custom-time-box");
+    const customTimeToggle = document.getElementById("btn-custom-time-toggle");
+    const customTimeInput = document.getElementById("custom-time-input");
+    const customTimeConfirm = document.getElementById("btn-custom-time-confirm");
+
+    document.querySelectorAll("#time-options .opt-card[data-time]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.startTime = btn.dataset.time;
+        customTimeBox.classList.remove("open");
         document.querySelectorAll("#time-options .opt-card").forEach(b => b.classList.remove("selected"));
         btn.classList.add("selected");
         setTimeout(() => goToStep("step-food-q1"), 220);
       });
     });
 
+    customTimeToggle.addEventListener("click", () => {
+      document.querySelectorAll("#time-options .opt-card").forEach(b => b.classList.remove("selected"));
+      customTimeToggle.classList.add("selected");
+      customTimeBox.classList.add("open");
+      customTimeInput.focus();
+    });
+
+    customTimeConfirm.addEventListener("click", () => {
+      if (!customTimeInput.value) {
+        customTimeInput.focus();
+        return;
+      }
+      state.startTime = customTimeInput.value;
+      goToStep("step-food-q1");
+    });
+
     /* =====================================================================
-       3. FOOD "THIS OR THAT" DECISION FLOW
+       3. MAIN COURSE 3-STEP DECISION FLOW
     ===================================================================== */
     document.querySelectorAll("#step-food-q1 .opt-card").forEach(btn => {
       btn.addEventListener("click", () => {
         state.brothPref = btn.dataset.broth;
         state.showAllResto = false;
-        if (state.brothPref === "kuah") {
-          state.vibePref = "kuah";
-          renderRestaurantChoices();
-          goToStep("step-food-pick");
-        } else {
-          goToStep("step-food-q2");
-        }
+        goToStep("step-food-q2");
       });
-    });
-
-    document.getElementById("btn-show-all-early").addEventListener("click", () => {
-      state.brothPref = "all";
-      state.vibePref = "all";
-      state.showAllResto = true;
-      renderRestaurantChoices();
-      goToStep("step-food-pick");
     });
 
     document.querySelectorAll("#food-q2-options .opt-card").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.vibePref = btn.dataset.vibe;
+        state.stylePref = btn.dataset.style;
+        state.showAllResto = false;
+        goToStep("step-food-q3");
+      });
+    });
+
+    document.querySelectorAll("#food-q3-options .opt-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.cravingPref = btn.dataset.craving;
         state.showAllResto = false;
         renderRestaurantChoices();
         goToStep("step-food-pick");
@@ -1213,11 +1327,19 @@
     const foodPickSub = document.getElementById("food-pick-sub");
 
     function getFilteredRestaurants() {
-      if (state.showAllResto || state.brothPref === "all") return RESTAURANTS;
-      if (state.brothPref === "kuah") {
-        return RESTAURANTS.filter(r => r.broth.includes("kuah"));
-      }
-      return RESTAURANTS.filter(r => r.broth.includes("kering") && r.vibe.includes(state.vibePref));
+      if (state.showAllResto) return RESTAURANTS;
+
+      const scored = RESTAURANTS.map(r => {
+        let score = 0;
+        if (state.brothPref && r.broth.includes(state.brothPref)) score += 3;
+        if (state.stylePref && r.style.includes(state.stylePref)) score += 2;
+        if (state.cravingPref && r.craving.includes(state.cravingPref)) score += 2;
+        return { r, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const topScore = scored[0].score;
+      const matched = scored.filter(item => item.score >= Math.max(topScore - 1, 3)).map(item => item.r);
+      return matched.length >= 2 ? matched.slice(0, 4) : scored.slice(0, 2).map(item => item.r);
     }
 
     function renderRestaurantChoices() {
@@ -1225,9 +1347,9 @@
       restoGrid.innerHTML = "";
       foodPickSub.textContent = state.showAllResto
         ? "Semua opsi restoran utama di MKG:"
-        : "Pilihan yang paling cocok sama seleramu tadi:";
+        : "Pilihan yang paling cocok sama jawabanmu tadi:";
       toggleAllRestoBtn.textContent = state.showAllResto
-        ? "Tampilkan sesuai filter tadi"
+        ? "Tampilkan sesuai rekomendasi tadi"
         : `Lihat semua ${RESTAURANTS.length} opsi restoran`;
 
       list.forEach(r => {
@@ -1257,7 +1379,7 @@
     });
 
     /* =====================================================================
-       4. DYNAMIC TIMELINE & MYSTERY ROUTE SVG SCENES
+       4. DYNAMIC TIMELINE & MYSTERY ROUTE SVG SCENES (Separate Page)
     ===================================================================== */
     function parseTimeToMins(hhmm) {
       const [h, m] = hhmm.split(":").map(Number);
@@ -1328,8 +1450,8 @@
           mission: "Pilih topping masing-masing lalu tukeran satu sendok untuk saling cicip."
         },
         {
-          num: "STOP 07 • MAIN DINNER", scene: "dinner", captionIdle: "Cooking your choice...", captionOpen: "Bon appétit!",
-          clueTitle: "Destinasi Makan Utama Pilihanmu",
+          num: "STOP 07 • MAIN COURSE", scene: "dinner", captionIdle: "Cooking your choice...", captionOpen: "Bon appétit!",
+          clueTitle: "Destinasi Main Course Pilihanmu",
           clue: "Waktunya menikmati hidangan utama yang sudah kamu pilih sendiri untuk menutup hari Minggu ini!",
           place: state.restaurant.name, loc: state.restaurant.loc,
           desc: state.restaurant.desc,
@@ -1342,7 +1464,13 @@
         const s = cursor;
         const e = cursor + durations[idx];
         cursor = e + gaps[idx];
-        return { ...item, startMins: s, endMins: e, timeLabel: `${formatMins(s)} – ${formatMins(e)} WIB` };
+        const isLast = idx === templates.length - 1;
+        return {
+          ...item,
+          startMins: s,
+          endMins: e,
+          timeLabel: isLast ? `${formatMins(s)} WIB – Selesai` : `${formatMins(s)} – ${formatMins(e)} WIB`
+        };
       });
     }
 
@@ -1490,11 +1618,11 @@
       const first = currentStops[0];
       const last = currentStops[currentStops.length - 1];
 
-      document.getElementById("pass-time").textContent = `${formatMins(first.startMins)} – ${formatMins(last.endMins)} WIB`;
+      document.getElementById("pass-time").textContent = `${formatMins(first.startMins)} WIB – Selesai`;
       document.getElementById("pass-dinner").textContent = `${state.restaurant.name} (${state.restaurant.loc})`;
 
-      const drawer = document.getElementById("route-drawer");
-      drawer.innerHTML = "";
+      const routeList = document.getElementById("route-list");
+      routeList.innerHTML = "";
 
       currentStops.forEach(stop => {
         const el = document.createElement("article");
@@ -1535,19 +1663,18 @@
           setTimeout(() => el.classList.add("revealed"), 850);
         });
 
-        drawer.appendChild(el);
+        routeList.appendChild(el);
       });
 
       setupCalendarLinks(first.startMins, last.endMins);
     }
 
-    document.getElementById("btn-toggle-route").addEventListener("click", () => {
-      const drawer = document.getElementById("route-drawer");
-      const btn = document.getElementById("btn-toggle-route");
-      const open = drawer.classList.toggle("open");
-      btn.textContent = open
-        ? "▲ Tutup Itinerary"
-        : "🎟️ Ini Itinerary singkatnya (Tap to open)";
+    document.getElementById("btn-open-itinerary").addEventListener("click", () => {
+      goToStep("step-itinerary");
+    });
+
+    document.getElementById("btn-back-from-itinerary").addEventListener("click", () => {
+      goToStep("step-finale", false);
     });
 
     /* =====================================================================
@@ -1570,9 +1697,11 @@
             from_name: "Date Invite — Erdef & Ecin",
             Pasangan: "Erdef & Ecin",
             Tanggal: "Minggu, 13 Desember 2026",
-            Jam_Mulai: state.startTime + " WIB",
+            Jam_Mulai: state.startTime + " WIB – Selesai",
             Preferensi_Kuah: state.brothPref || "-",
-            Restoran_Utama: `${state.restaurant.name} (${state.restaurant.loc})`
+            Gaya_Makan: state.stylePref || "-",
+            Rasa_Porsi: state.cravingPref || "-",
+            Main_Course: `${state.restaurant.name} (${state.restaurant.loc})`
           })
         });
         const data = await res.json();
@@ -1586,12 +1715,11 @@
 
     document.getElementById("btn-share-wa").addEventListener("click", () => {
       const first = currentStops[0];
-      const last = currentStops[currentStops.length - 1];
       const msg =
         `Hai Han! Aku udah konfirmasi plan kita nih 🎟️✨\n\n` +
         `📅 Tanggal: Minggu, 13 Desember 2026\n` +
-        `⏰ Jam: ${formatMins(first.startMins)} – ${formatMins(last.endMins)} WIB\n` +
-        `📍 Lokasi: MKG\n` +
+        `⏰ Jam: ${formatMins(first.startMins)} WIB – Selesai\n` +
+        `📍 Lokasi: Gafoy & MKG\n` +
         `🍽️ Main Coursenya: ${state.restaurant.name}\n\n` +
         `See you on Sunday!`;
       const waUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -1628,7 +1756,7 @@
     function setupCalendarLinks(startMins, endMins) {
       const startStr = formatMins(startMins);
       document.getElementById("cal-summary").innerHTML =
-        `Sudah siap dicatat: <strong>Minggu, 13 Des 2026, ${startStr} WIB</strong>. Makan utama di <strong>${state.restaurant.name}</strong>. See you there!`;
+        `Sudah siap dicatat: <strong>Minggu, 13 Des 2026, ${startStr} WIB – Selesai</strong>. Main course di <strong>${state.restaurant.name}</strong>. See you there!`;
 
       const title = `Main ke Gading`;
       const location = `Summarecon Mall Kelapa Gading (Start: The Butter House, Gafoy)`;
@@ -1637,8 +1765,9 @@
         currentStops.map(s => `- ${s.timeLabel}: ${s.place} (${s.loc})`).join("\n");
 
       const pad2 = n => String(n).padStart(2, "0");
+      const safeEndMins = Math.min(endMins, 23 * 60 + 55);
       const gStart = `20261213T${pad2(Math.floor(startMins / 60))}${pad2(startMins % 60)}00`;
-      const gEnd = `20261213T${pad2(Math.floor(endMins / 60))}${pad2(endMins % 60)}00`;
+      const gEnd = `20261213T${pad2(Math.floor(safeEndMins / 60))}${pad2(safeEndMins % 60)}00`;
 
       const gUrl =
         `https://calendar.google.com/calendar/render?action=TEMPLATE` +
@@ -1653,9 +1782,11 @@
       document.getElementById("btn-apple-ics").onclick = () => {
         const toUtcStamp = minsWib => {
           const utcMins = minsWib - 7 * 60;
-          const h = Math.floor(utcMins / 60);
-          const m = utcMins % 60;
-          return `20261213T${pad2(h)}${pad2(m)}00Z`;
+          const day = utcMins < 0 ? 12 : 13;
+          const norm = ((utcMins % 1440) + 1440) % 1440;
+          const h = Math.floor(norm / 60);
+          const m = norm % 60;
+          return `202612${pad2(day)}T${pad2(h)}${pad2(m)}00Z`;
         };
         const escIcs = txt => txt.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
         const icsContent = [
@@ -1666,7 +1797,7 @@
           `UID:date-13122026-erdef-ecin@mkg`,
           `DTSTAMP:${toUtcStamp(startMins)}`,
           `DTSTART:${toUtcStamp(startMins)}`,
-          `DTEND:${toUtcStamp(endMins)}`,
+          `DTEND:${toUtcStamp(safeEndMins)}`,
           `SUMMARY:${escIcs(title)}`,
           `LOCATION:${escIcs(location)}`,
           `DESCRIPTION:${escIcs(details)}`,
@@ -1704,17 +1835,19 @@
     setInterval(updateCountdown, 1000);
 
     /* =====================================================================
-       8. LOOPING AUDIO (Catbox MP3 + Soft Warm WebAudio Fallback)
+       8. LOOPING AUDIO (Default ON + Auto-Start on First Gesture + Toggle)
     ===================================================================== */
     const bgAudio = document.getElementById("bg-music");
     const audioToggleBtn = document.getElementById("audio-toggle");
     const audioLabel = document.getElementById("audio-label");
-    let isMusicPlaying = false;
+
+    let userWantsMusic = true;
+    let isAudioActive = false;
     let synthCtx = null;
     let synthTimer = null;
 
     function startFallbackSynth() {
-      if (synthTimer) return;
+      if (synthTimer || !userWantsMusic) return;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       synthCtx = synthCtx || new AudioCtx();
@@ -1729,7 +1862,7 @@
       let step = 0;
 
       const playChord = () => {
-        if (!isMusicPlaying || !synthCtx) return;
+        if (!userWantsMusic || !synthCtx) return;
         const now = synthCtx.currentTime;
         const notes = chords[step % chords.length];
         step++;
@@ -1750,6 +1883,7 @@
 
       playChord();
       synthTimer = setInterval(playChord, 2800);
+      isAudioActive = true;
     }
 
     function stopFallbackSynth() {
@@ -1759,33 +1893,67 @@
       }
     }
 
-    function setAudioUI(playing) {
-      isMusicPlaying = playing;
-      audioToggleBtn.classList.toggle("playing", playing);
-      audioLabel.textContent = playing ? "Music: On" : "Music: Off";
+    function setAudioUI(on) {
+      audioToggleBtn.classList.toggle("playing", on);
+      audioLabel.textContent = on ? "Music: On" : "Music: Off";
     }
 
-    function startAudioOnFirstAction() {
-      if (isMusicPlaying) return;
+    function ensureAudioStarted() {
+      if (!userWantsMusic || isAudioActive) return;
       bgAudio.volume = 0.45;
       const playPromise = bgAudio.play();
       if (playPromise !== undefined) {
         playPromise
-          .then(() => setAudioUI(true))
-          .catch(() => {
+          .then(() => {
+            isAudioActive = true;
             setAudioUI(true);
-            startFallbackSynth();
+          })
+          .catch(() => {
+            // Browser memblokir autoplay sebelum ada klik; akan langsung diputar pada interaksi pertama
           });
       }
     }
 
+    // Coba langsung putar saat halaman dimuat
+    window.addEventListener("load", ensureAudioStarted);
+
+    // Pemicu otomatis saat sentuhan/klik pertama di mana saja (selama user belum mematikan musik)
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
+      document.addEventListener(evt, (e) => {
+        if (e.target.closest("#audio-toggle")) return;
+        if (userWantsMusic && !isAudioActive) {
+          bgAudio.volume = 0.45;
+          bgAudio.play()
+            .then(() => {
+              isAudioActive = true;
+              setAudioUI(true);
+            })
+            .catch(() => {
+              startFallbackSynth();
+              setAudioUI(true);
+            });
+        }
+      }, { passive: true });
+    });
+
     audioToggleBtn.addEventListener("click", () => {
-      if (isMusicPlaying) {
+      if (userWantsMusic) {
+        userWantsMusic = false;
+        isAudioActive = false;
         bgAudio.pause();
         stopFallbackSynth();
         setAudioUI(false);
       } else {
-        startAudioOnFirstAction();
+        userWantsMusic = true;
+        setAudioUI(true);
+        bgAudio.volume = 0.45;
+        bgAudio.play()
+          .then(() => {
+            isAudioActive = true;
+          })
+          .catch(() => {
+            startFallbackSynth();
+          });
       }
     });
 
