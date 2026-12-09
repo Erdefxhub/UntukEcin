@@ -529,7 +529,7 @@
       background: linear-gradient(135deg, #FF7597, #F25C84);
       color: #1A0E14;
       border: none;
-      padding: 12px 22px;
+      padding: 12px 26px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.86rem;
@@ -663,7 +663,6 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 120, 154, 0.25);
     }
 
-    /* Holographic Foil Sweep */
     .pack-body::before {
       content: "";
       position: absolute;
@@ -753,7 +752,6 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    /* Ripping Animation */
     .booster-pack.ripping {
       animation: none;
       pointer-events: none;
@@ -793,7 +791,6 @@
       100% { opacity: 0; transform: scale(1.5); }
     }
 
-    /* TCG Itinerary Cards Container */
     .route-list {
       width: 100%;
       display: none;
@@ -1218,7 +1215,6 @@
 
         <div class="action-row">
           <button class="btn-pill-pink" id="btn-open-cal" type="button">Add to calendar</button>
-          <button class="btn-pill-dark" id="btn-share-wa" type="button">Kirim ke Erdef</button>
         </div>
 
         <div class="sync-status" id="sync-status"></div>
@@ -1289,7 +1285,6 @@
     ===================================================================== */
     const CONFIG = {
       WEB3FORMS_ACCESS_KEY: "d6375a27-95a3-40a5-a14e-d41f416c8a92",
-      WHATSAPP_NUMBER: "6289518129484",
       EVENT_YEAR: 2026,
       EVENT_MONTH: 12,
       EVENT_DAY: 13
@@ -1336,3 +1331,866 @@
         id: "seirockya",
         name: "Seirock-Ya Ramen",
         emoji: "🍜",
+        loc: "Summarecon Mall Kelapa Gading",
+        tagline: "Ramen kuah toripaitan gurih & kental",
+        broth: ["kuah"],
+        style: ["served"],
+        craving: ["jepang", "comfort", "heavy"],
+        desc: "Semangkuk ramen hangat dengan kuah kaldu ayam gurih yang bikin lelah jalan seharian langsung hilang."
+      },
+      {
+        id: "kimukatsu",
+        name: "Kimukatsu",
+        emoji: "🍤",
+        loc: "MKG 3",
+        tagline: "Katsu berlapis super crispy & juicy",
+        broth: ["kering"],
+        style: ["served"],
+        craving: ["jepang", "heavy"],
+        desc: "Katsu renyah berlapis dengan aneka isian keju atau garlic yang gurih, pas buat isi ulang tenaga."
+      },
+      {
+        id: "pepperlunch",
+        name: "Pepper Lunch",
+        emoji: "🍳",
+        loc: "MKG 3",
+        tagline: "Sizzling hotplate & pepper rice hangat",
+        broth: ["kering"],
+        style: ["interactive"],
+        craving: ["jepang", "comfort", "heavy"],
+        desc: "Sensasi mengaduk daging, nasi, mentega, dan saus di atas hotplate panas yang langsung bikin lapar."
+      }
+    ];
+
+    /* =====================================================================
+       STATE & NAVIGATION
+    ===================================================================== */
+    const state = {
+      startTime: "12:30",
+      brothPref: null,
+      stylePref: null,
+      cravingPref: null,
+      restaurant: RESTAURANTS[0],
+      showAllResto: false,
+      packOpened: false,
+      history: ["step-ask"]
+    };
+
+    const stepProgress = {
+      "step-ask": 12,
+      "step-yaas": 22,
+      "step-time": 34,
+      "step-food-q1": 48,
+      "step-food-q2": 60,
+      "step-food-q3": 72,
+      "step-food-pick": 82,
+      "step-finale": 92,
+      "step-itinerary": 98,
+      "step-calendar": 100
+    };
+
+    const progressFill = document.getElementById("progress-fill");
+    const backBtn = document.getElementById("back-btn");
+
+    function goToStep(stepId, pushHistory = true) {
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById(stepId);
+      if (target) target.classList.add("active");
+
+      if (pushHistory && state.history[state.history.length - 1] !== stepId) {
+        state.history.push(stepId);
+      }
+
+      progressFill.style.width = (stepProgress[stepId] || 12) + "%";
+      const hideBack = stepId === "step-ask" || stepId === "step-yaas";
+      backBtn.classList.toggle("hidden", hideBack);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backBtn.addEventListener("click", () => {
+      if (state.history.length > 1) {
+        state.history.pop();
+        let prev = state.history[state.history.length - 1];
+        if (prev === "step-yaas" && state.history.length > 1) {
+          state.history.pop();
+          prev = state.history[state.history.length - 1];
+        }
+        goToStep(prev, false);
+      }
+    });
+
+    /* =====================================================================
+       1. DODGING "NO" BUTTON
+    ===================================================================== */
+    const btnYes = document.getElementById("btn-yes");
+    const btnNo = document.getElementById("btn-no");
+    const dodgeLines = [
+      "Eaaakkk",
+      "Dihh nolak?",
+      "Wleee wkkwk",
+      "Yakin nih? 🥺",
+      "Nggak bisa diklik 😜",
+      "Klik Yes sih neng!"
+    ];
+
+    let dodgeCount = 0;
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      btnNo.textContent = dodgeLines[dodgeCount % dodgeLines.length];
+      dodgeCount++;
+
+      const growScale = Math.min(1 + dodgeCount * 0.08, 1.38);
+      btnYes.style.setProperty("--grow", growScale);
+
+      const maxX = Math.min(window.innerWidth * 0.24, 105);
+      const randX = (Math.random() * 2 - 1) * maxX;
+      const randY = 10 + Math.random() * 78;
+      btnNo.style.transform = `translate(${randX.toFixed(0)}px, ${randY.toFixed(0)}px)`;
+    }
+
+    btnNo.addEventListener("mouseenter", dodgeNoButton);
+    btnNo.addEventListener("touchstart", dodgeNoButton, { passive: false });
+    btnNo.addEventListener("click", dodgeNoButton);
+
+    btnYes.addEventListener("click", () => {
+      ensureAudioStarted();
+      launchConfetti();
+      goToStep("step-yaas");
+      setTimeout(() => {
+        goToStep("step-time");
+      }, 2200);
+    });
+
+    /* =====================================================================
+       2. TIME SELECTION (Preset + Manual Input)
+    ===================================================================== */
+    const customTimeBox = document.getElementById("custom-time-box");
+    const customTimeToggle = document.getElementById("btn-custom-time-toggle");
+    const customTimeInput = document.getElementById("custom-time-input");
+    const customTimeConfirm = document.getElementById("btn-custom-time-confirm");
+
+    document.querySelectorAll("#time-options .opt-card[data-time]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.startTime = btn.dataset.time;
+        customTimeBox.classList.remove("open");
+        document.querySelectorAll("#time-options .opt-card").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        setTimeout(() => goToStep("step-food-q1"), 220);
+      });
+    });
+
+    customTimeToggle.addEventListener("click", () => {
+      document.querySelectorAll("#time-options .opt-card").forEach(b => b.classList.remove("selected"));
+      customTimeToggle.classList.add("selected");
+      customTimeBox.classList.add("open");
+      customTimeInput.focus();
+    });
+
+    customTimeConfirm.addEventListener("click", () => {
+      if (!customTimeInput.value) {
+        customTimeInput.focus();
+        return;
+      }
+      state.startTime = customTimeInput.value;
+      goToStep("step-food-q1");
+    });
+
+    /* =====================================================================
+       3. MAIN COURSE 3-STEP DECISION FLOW
+    ===================================================================== */
+    document.querySelectorAll("#step-food-q1 .opt-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.brothPref = btn.dataset.broth;
+        state.showAllResto = false;
+        goToStep("step-food-q2");
+      });
+    });
+
+    document.querySelectorAll("#food-q2-options .opt-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.stylePref = btn.dataset.style;
+        state.showAllResto = false;
+        goToStep("step-food-q3");
+      });
+    });
+
+    document.querySelectorAll("#food-q3-options .opt-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.cravingPref = btn.dataset.craving;
+        state.showAllResto = false;
+        renderRestaurantChoices();
+        goToStep("step-food-pick");
+      });
+    });
+
+    const restoGrid = document.getElementById("restaurant-grid");
+    const toggleAllRestoBtn = document.getElementById("btn-toggle-all-resto");
+    const foodPickSub = document.getElementById("food-pick-sub");
+
+    function getFilteredRestaurants() {
+      if (state.showAllResto) return RESTAURANTS;
+
+      const scored = RESTAURANTS.map(r => {
+        let score = 0;
+        if (state.brothPref && r.broth.includes(state.brothPref)) score += 3;
+        if (state.stylePref && r.style.includes(state.stylePref)) score += 2;
+        if (state.cravingPref && r.craving.includes(state.cravingPref)) score += 2;
+        return { r, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const topScore = scored[0].score;
+      const matched = scored.filter(item => item.score >= Math.max(topScore - 1, 3)).map(item => item.r);
+      return matched.length >= 2 ? matched.slice(0, 4) : scored.slice(0, 2).map(item => item.r);
+    }
+
+    function renderRestaurantChoices() {
+      const list = getFilteredRestaurants();
+      restoGrid.innerHTML = "";
+      foodPickSub.textContent = state.showAllResto
+        ? "Semua opsi restoran utama di MKG:"
+        : "Pilihan yang paling cocok sama jawabanmu tadi:";
+      toggleAllRestoBtn.textContent = state.showAllResto
+        ? "Tampilkan sesuai rekomendasi tadi"
+        : `Lihat semua ${RESTAURANTS.length} opsi restoran`;
+
+      list.forEach(r => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "opt-card";
+        card.innerHTML = `
+          <span class="opt-emoji">${r.emoji}</span>
+          <span class="opt-title">${r.name}</span>
+          <span class="opt-sub">${r.tagline}</span>
+          <span class="opt-tag">📍 ${r.loc}</span>
+        `;
+        card.addEventListener("click", () => {
+          state.restaurant = r;
+          buildFinaleAndRoute();
+          goToStep("step-finale");
+          launchConfetti();
+          submitChoicesOnline();
+        });
+        restoGrid.appendChild(card);
+      });
+    }
+
+    toggleAllRestoBtn.addEventListener("click", () => {
+      state.showAllResto = !state.showAllResto;
+      renderRestaurantChoices();
+    });
+
+    /* =====================================================================
+       4. DYNAMIC TIMELINE & POKEMON TCG UNBOXING ITINERARY (6 STOPS)
+    ===================================================================== */
+    function parseTimeToMins(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function formatMins(totalMins) {
+      const h = Math.floor(totalMins / 60) % 24;
+      const m = totalMins % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
+    function buildDynamicStops() {
+      const start = parseTimeToMins(state.startTime);
+      const compact = start >= 15 * 60;
+      const durations = compact
+        ? [40, 35, 30, 65, 25, 85]
+        : [50, 45, 35, 75, 30, 90];
+      const gaps = [10, 10, 5, 5, 10, 0];
+
+      const templates = [
+        {
+          cardNo: "01/06",
+          rarity: "STARTER ★",
+          holo: false,
+          scene: "oven",
+          place: "The Butter House",
+          loc: "Gafoy Kelapa Gading • Ground Floor",
+          desc: "Pemanasan santai di awal kencan dengan kopi & pastry hangat sebelum mulai menjelajah MKG."
+        },
+        {
+          cardNo: "02/06",
+          rarity: "COZY ✦",
+          holo: false,
+          scene: "book",
+          place: "Lintas Bookstore",
+          loc: "MKG 1",
+          desc: "Jeda tenang di tengah rak buku buat ngobrol santai soal minat dan bacaan masing-masing."
+        },
+        {
+          cardNo: "03/06",
+          rarity: "EXPLORE ✦",
+          holo: false,
+          scene: "perfume",
+          place: "Sociolla/Sephora/Apapun yang mau dikunjungin",
+          loc: "MKG 3 • Lantai 2",
+          desc: "Bebas window shopping, lihat-lihat skincare, atau coba tester parfum bareng sebelum lanjut main."
+        },
+        {
+          cardNo: "04/06",
+          rarity: "HOLO RARE ★★",
+          holo: true,
+          scene: "arcade",
+          place: "Timezone (Arcade)",
+          loc: "MKG 3 • Lantai 2 / Lantai 3",
+          desc: "Momen puncak keseruan! Adu skor main mesin arcade, claw machine, dan abadikan momen di photobox."
+        },
+        {
+          cardNo: "05/06",
+          rarity: "REFRESH ✦",
+          holo: false,
+          scene: "froyo",
+          place: "Sour Sally",
+          loc: "MKG 3 • Lantai 3 (Dekat Food Court)",
+          desc: "Frozen yogurt dingin dan segar buat cooling down sejenak setelah puas main di Timezone."
+        },
+        {
+          cardNo: "06/06",
+          rarity: "SECRET RARE 👑",
+          holo: true,
+          scene: "dinner",
+          place: state.restaurant.name,
+          loc: state.restaurant.loc,
+          desc: state.restaurant.desc
+        }
+      ];
+
+      let cursor = start;
+      return templates.map((item, idx) => {
+        const s = cursor;
+        const e = cursor + durations[idx];
+        cursor = e + gaps[idx];
+        const isLast = idx === templates.length - 1;
+        return {
+          ...item,
+          startMins: s,
+          endMins: e,
+          timeLabel: isLast ? `${formatMins(s)} WIB – Selesai` : `${formatMins(s)} – ${formatMins(e)} WIB`
+        };
+      });
+    }
+
+    const SVG_SCENES = {
+      oven: `
+        <svg viewBox="0 0 220 110" fill="none">
+          <rect x="52" y="24" width="116" height="72" rx="8" fill="#EFE4D2" stroke="#221E1B" stroke-width="2"/>
+          <rect x="64" y="38" width="92" height="46" rx="4" fill="#3B2E26" stroke="#221E1B" stroke-width="1.8"/>
+          <rect class="oven-glow" x="66" y="40" width="88" height="42" rx="3" fill="#E5984B" fill-opacity="0.5"/>
+          <g class="anim-part croissant">
+            <path d="M84 70 C88 54, 132 54, 136 70 C132 76, 88 76, 84 70 Z" fill="#D98A3C" stroke="#221E1B" stroke-width="1.8"/>
+            <path d="M98 59 C100 65, 100 70, 98 74 M110 57 C110 64, 110 70, 110 75 M122 59 C120 65, 120 70, 122 74" stroke="#221E1B" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <path class="anim-part steam" d="M95 24 Q91 15 96 8" stroke="#B44332" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="anim-part steam steam-2" d="M110 22 Q115 13 110 5" stroke="#C4913B" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="anim-part steam steam-3" d="M125 24 Q121 15 126 8" stroke="#B44332" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="72" cy="31" r="2.5" fill="#B44332"/>
+          <circle cx="82" cy="31" r="2.5" fill="#221E1B"/>
+          <circle cx="148" cy="31" r="2.5" fill="#221E1B"/>
+        </svg>`,
+      book: `
+        <svg viewBox="0 0 220 110" fill="none">
+          <g class="anim-part book-wrap">
+            <path d="M48 30 Q79 22 110 32 L110 86 Q79 78 48 86 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="2"/>
+            <path d="M172 30 Q141 22 110 32 L110 86 Q141 78 172 86 Z" fill="#FAF4E8" stroke="#221E1B" stroke-width="2"/>
+            <line x1="60" y1="46" x2="98" y2="46" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="60" y1="56" x2="94" y2="56" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="60" y1="66" x2="96" y2="66" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="122" y1="46" x2="160" y2="46" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="122" y1="56" x2="154" y2="56" stroke="#D8CCB8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M110 32 L110 92 L116 86 L122 92 L122 32" fill="#B44332"/>
+          </g>
+        </svg>`,
+      perfume: `
+        <svg viewBox="0 0 220 110" fill="none">
+          <rect x="66" y="42" width="52" height="52" rx="10" fill="#F3D8D0" stroke="#221E1B" stroke-width="2"/>
+          <rect x="76" y="54" width="32" height="24" rx="2" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.5"/>
+          <line x1="82" y1="64" x2="102" y2="64" stroke="#B44332" stroke-width="2" stroke-linecap="round"/>
+          <line x1="86" y1="70" x2="98" y2="70" stroke="#221E1B" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="bottle-glint" d="M74 48 L74 84" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
+          <rect x="84" y="32" width="16" height="10" fill="#C4913B" stroke="#221E1B" stroke-width="1.8"/>
+          <rect x="87" y="23" width="10" height="9" rx="2" fill="#221E1B"/>
+          <circle cx="99" cy="27" r="2" fill="#B44332"/>
+          <g class="anim-part mist">
+            <circle cx="114" cy="26" r="2.2" fill="#B44332"/>
+            <circle cx="126" cy="20" r="2.8" fill="#C4913B"/>
+            <circle cx="128" cy="31" r="2.2" fill="#B44332"/>
+            <circle cx="142" cy="16" r="3" fill="#E39045"/>
+            <circle cx="144" cy="27" r="2.4" fill="#B44332"/>
+            <circle cx="140" cy="37" r="2" fill="#C4913B"/>
+          </g>
+        </svg>`,
+      arcade: `
+        <svg viewBox="0 0 220 110" fill="none">
+          <path d="M74 16 L146 16 L152 62 L152 96 L68 96 L68 62 Z" fill="#3B243E" stroke="#221E1B" stroke-width="2"/>
+          <rect x="78" y="20" width="64" height="11" rx="2" fill="#FF789A" stroke="#221E1B" stroke-width="1.5"/>
+          <text x="110" y="28" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" font-weight="700" fill="#FFFDF8">ARCADE</text>
+          <rect x="78" y="35" width="64" height="30" rx="3" fill="#18121E" stroke="#221E1B" stroke-width="1.6"/>
+          <rect class="screen-glow" x="81" y="38" width="58" height="24" rx="2" fill="#59D2FE" fill-opacity="0.28"/>
+          <circle cx="96" cy="49" r="3.5" fill="#FF789A"/>
+          <rect x="108" y="45" width="8" height="8" rx="1.5" fill="#E5B263"/>
+          <circle cx="126" cy="51" r="3" fill="#9EE6B8"/>
+          <path d="M68 68 L152 68 L146 77 L74 77 Z" fill="#EFE4D2" stroke="#221E1B" stroke-width="1.6"/>
+          <g class="anim-part joystick">
+            <line x1="90" y1="72" x2="90" y2="62" stroke="#221E1B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="90" cy="60" r="3.5" fill="#B44332" stroke="#221E1B" stroke-width="1.4"/>
+          </g>
+          <circle cx="114" cy="72" r="3" fill="#FF789A" stroke="#221E1B" stroke-width="1.3"/>
+          <circle cx="126" cy="72" r="3" fill="#E5B263" stroke="#221E1B" stroke-width="1.3"/>
+          <rect x="102" y="83" width="16" height="8" rx="1.5" fill="#221E1B"/>
+          <circle cx="107" cy="87" r="1.4" fill="#FF789A"/>
+        </svg>`,
+      froyo: `
+        <svg viewBox="0 0 220 110" fill="none">
+          <g class="anim-part froyo-cup">
+            <path d="M84 58 C84 44, 136 44, 136 58 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/>
+            <path d="M90 48 C90 36, 130 36, 130 48 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/>
+            <path d="M98 39 C102 24, 118 24, 122 39 Z" fill="#FFFDF8" stroke="#221E1B" stroke-width="1.8"/>
+            <line x1="126" y1="46" x2="142" y2="28" stroke="#55634B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M82 58 L138 58 L130 92 L90 92 Z" fill="#55634B" stroke="#221E1B" stroke-width="2"/>
+            <circle cx="110" cy="75" r="7" fill="#F5EFE4"/>
+            <circle cx="102" cy="38" r="3" fill="#B44332"/>
+            <circle cx="116" cy="43" r="3" fill="#C4913B"/>
+            <circle cx="110" cy="30" r="2.8" fill="#B44332"/>
+          </g>
+        </svg>`,
+      dinner: `
+        <svg viewBox="0 0 220 110" fill="none">
+          <path class="anim-part grill-smoke" d="M88 46 Q82 32 90 18" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="anim-part grill-smoke smoke-2" d="M110 42 Q116 28 108 14" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="anim-part grill-smoke" d="M132 46 Q126 32 134 18" stroke="#665E57" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M56 64 L164 64 C160 88, 140 94, 110 94 C80 94, 60 88, 56 64 Z" fill="#221E1B"/>
+          <path class="anim-part ember" d="M80 64 Q86 48 92 64 Q102 44 110 64 Q118 44 128 64 Q134 48 140 64 Z" fill="#D95338"/>
+          <path class="anim-part ember" d="M92 64 Q100 52 108 64 Q116 52 124 64 Z" fill="#F2B14B"/>
+          <ellipse cx="110" cy="64" rx="54" ry="8" fill="#EFE4D2" fill-opacity="0.35" stroke="#221E1B" stroke-width="2"/>
+          <rect x="80" y="56" width="24" height="10" rx="5" fill="#9E4332" stroke="#221E1B" stroke-width="1.6"/>
+          <rect x="114" y="55" width="26" height="10" rx="5" fill="#B4533C" stroke="#221E1B" stroke-width="1.6"/>
+        </svg>`
+    };
+
+    let currentStops = [];
+
+    const packStage = document.getElementById("pack-stage");
+    const boosterPack = document.getElementById("booster-pack");
+    const packFlash = document.getElementById("pack-flash");
+    const routeList = document.getElementById("route-list");
+    const itinerarySub = document.getElementById("itinerary-sub");
+    const replayUnboxBtn = document.getElementById("btn-replay-unbox");
+
+    function renderTcgCards() {
+      routeList.innerHTML = "";
+      currentStops.forEach((stop, idx) => {
+        const el = document.createElement("article");
+        el.className = "tcg-card" + (stop.holo ? " holo" : "");
+        el.style.animationDelay = `${idx * 0.11}s`;
+        el.innerHTML = `
+          <div class="tcg-inner">
+            <div class="tcg-head">
+              <span class="tcg-rarity">${stop.rarity}</span>
+              <span>${stop.timeLabel}</span>
+            </div>
+            <div class="tcg-stage scene-${stop.scene}">
+              ${SVG_SCENES[stop.scene]}
+              <span class="tcg-card-num">CARD ${stop.cardNo}</span>
+            </div>
+            <div class="tcg-body">
+              <div class="tcg-place">${stop.place}</div>
+              <span class="tcg-loc">📍 ${stop.loc}</span>
+              <p class="tcg-desc">${stop.desc}</p>
+            </div>
+          </div>
+        `;
+        routeList.appendChild(el);
+      });
+    }
+
+    function resetPackView() {
+      state.packOpened = false;
+      boosterPack.classList.remove("ripping");
+      packStage.classList.remove("opened");
+      routeList.classList.remove("revealed");
+      replayUnboxBtn.style.display = "none";
+      itinerarySub.textContent = "Tap booster pack di bawah untuk unboxing seluruh kartu rencana hari Minggu kita!";
+    }
+
+    function unboxBoosterPack() {
+      if (state.packOpened || boosterPack.classList.contains("ripping")) return;
+      boosterPack.classList.add("ripping");
+
+      setTimeout(() => {
+        packFlash.classList.remove("active");
+        void packFlash.offsetWidth;
+        packFlash.classList.add("active");
+        launchConfetti();
+      }, 320);
+
+      setTimeout(() => {
+        state.packOpened = true;
+        packStage.classList.add("opened");
+        renderTcgCards();
+        routeList.classList.add("revealed");
+        replayUnboxBtn.style.display = "inline-block";
+        itinerarySub.textContent = "6 kartu itinerary berhasil dibuka! Ini perkiraan urutan jalan kita:";
+      }, 720);
+    }
+
+    boosterPack.addEventListener("click", unboxBoosterPack);
+    boosterPack.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        unboxBoosterPack();
+      }
+    });
+
+    replayUnboxBtn.addEventListener("click", () => {
+      resetPackView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function buildFinaleAndRoute() {
+      currentStops = buildDynamicStops();
+      const first = currentStops[0];
+      const last = currentStops[currentStops.length - 1];
+
+      document.getElementById("pass-time").textContent = `${formatMins(first.startMins)} WIB – Selesai`;
+      document.getElementById("pass-dinner").textContent = `${state.restaurant.name} (${state.restaurant.loc})`;
+
+      if (state.packOpened) {
+        renderTcgCards();
+      }
+
+      setupCalendarLinks(first.startMins, last.endMins);
+    }
+
+    document.getElementById("btn-open-itinerary").addEventListener("click", () => {
+      goToStep("step-itinerary");
+    });
+
+    document.getElementById("btn-back-from-itinerary").addEventListener("click", () => {
+      goToStep("step-finale", false);
+    });
+
+    /* =====================================================================
+       5. ONLINE SUBMISSION (WEB3FORMS)
+    ===================================================================== */
+    async function submitChoicesOnline() {
+      const statusEl = document.getElementById("sync-status");
+      if (!CONFIG.WEB3FORMS_ACCESS_KEY) {
+        statusEl.textContent = "";
+        return;
+      }
+      statusEl.textContent = "Menyimpan pilihanmu untuk Erdef...";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: CONFIG.WEB3FORMS_ACCESS_KEY,
+            subject: "Date Confirmed! Pilihan Cincinna (13 Des 2026)",
+            from_name: "Date Invite — Erdef & Ecin",
+            Pasangan: "Erdef & Ecin",
+            Tanggal: "Minggu, 13 Desember 2026",
+            Jam_Mulai: state.startTime + " WIB – Selesai",
+            Preferensi_Kuah: state.brothPref || "-",
+            Gaya_Makan: state.stylePref || "-",
+            Rasa_Porsi: state.cravingPref || "-",
+            Main_Course: `${state.restaurant.name} (${state.restaurant.loc})`
+          })
+        });
+        const data = await res.json();
+        statusEl.textContent = data.success
+          ? "✓ Pilihanmu sudah otomatis tersimpan untuk Erdef!"
+          : "";
+      } catch (err) {
+        statusEl.textContent = "";
+      }
+    }
+
+    /* =====================================================================
+       6. ADD TO CALENDAR (VISUAL DEC 2026 + GOOGLE CALENDAR + APPLE .ICS)
+    ===================================================================== */
+    function renderDecember2026Calendar() {
+      const grid = document.getElementById("cal-grid");
+      grid.innerHTML = "";
+      ["M", "T", "W", "T", "F", "S", "S"].forEach(d => {
+        const h = document.createElement("div");
+        h.className = "cal-day-head";
+        h.textContent = d;
+        grid.appendChild(h);
+      });
+
+      const empty = document.createElement("div");
+      empty.className = "cal-cell empty";
+      grid.appendChild(empty);
+
+      for (let day = 1; day <= 31; day++) {
+        const cell = document.createElement("div");
+        cell.className = "cal-cell" + (day === 13 ? " highlight" : "");
+        cell.textContent = day;
+        grid.appendChild(cell);
+      }
+    }
+    renderDecember2026Calendar();
+
+    function setupCalendarLinks(startMins, endMins) {
+      const startStr = formatMins(startMins);
+      document.getElementById("cal-summary").innerHTML =
+        `Sudah siap dicatat: <strong>Minggu, 13 Des 2026, ${startStr} WIB – Selesai</strong>. Main course di <strong>${state.restaurant.name}</strong>. See you there!`;
+
+      const title = `Main ke Gading`;
+      const location = `Summarecon Mall Kelapa Gading (Start: The Butter House, Gafoy)`;
+      const details =
+        `Rute Minggu, 13 Desember 2026:\n` +
+        currentStops.map(s => `- ${s.timeLabel}: ${s.place} (${s.loc})`).join("\n");
+
+      const pad2 = n => String(n).padStart(2, "0");
+      const safeEndMins = Math.min(endMins, 23 * 60 + 55);
+      const gStart = `20261213T${pad2(Math.floor(startMins / 60))}${pad2(startMins % 60)}00`;
+      const gEnd = `20261213T${pad2(Math.floor(safeEndMins / 60))}${pad2(safeEndMins % 60)}00`;
+
+      const gUrl =
+        `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+        `&text=${encodeURIComponent(title)}` +
+        `&dates=${gStart}/${gEnd}` +
+        `&ctz=Asia/Jakarta` +
+        `&location=${encodeURIComponent(location)}` +
+        `&details=${encodeURIComponent(details)}`;
+
+      document.getElementById("link-google-cal").href = gUrl;
+
+      document.getElementById("btn-apple-ics").onclick = () => {
+        const toUtcStamp = minsWib => {
+          const utcMins = minsWib - 7 * 60;
+          const day = utcMins < 0 ? 12 : 13;
+          const norm = ((utcMins % 1440) + 1440) % 1440;
+          const h = Math.floor(norm / 60);
+          const m = norm % 60;
+          return `202612${pad2(day)}T${pad2(h)}${pad2(m)}00Z`;
+        };
+        const escIcs = txt => txt.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//ErdefEcin//DateInvite//ID",
+          "BEGIN:VEVENT",
+          `UID:date-13122026-erdef-ecin@mkg`,
+          `DTSTAMP:${toUtcStamp(startMins)}`,
+          `DTSTART:${toUtcStamp(startMins)}`,
+          `DTEND:${toUtcStamp(safeEndMins)}`,
+          `SUMMARY:${escIcs(title)}`,
+          `LOCATION:${escIcs(location)}`,
+          `DESCRIPTION:${escIcs(details)}`,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Main-ke-Gading-13Dec2026.ics";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+    }
+
+    document.getElementById("btn-open-cal").addEventListener("click", () => goToStep("step-calendar"));
+    document.getElementById("btn-back-ticket").addEventListener("click", () => goToStep("step-finale", false));
+
+    /* =====================================================================
+       7. LIVE COUNTDOWN TIMER
+    ===================================================================== */
+    function updateCountdown() {
+      const targetIso = `2026-12-13T${state.startTime}:00+07:00`;
+      const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("finale-countdown").textContent = `${d}D ${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =====================================================================
+       8. LOOPING AUDIO (Default ON + Auto-Start on First Gesture + Toggle)
+    ===================================================================== */
+    const bgAudio = document.getElementById("bg-music");
+    const audioToggleBtn = document.getElementById("audio-toggle");
+    const audioLabel = document.getElementById("audio-label");
+
+    let userWantsMusic = true;
+    let isAudioActive = false;
+    let synthCtx = null;
+    let synthTimer = null;
+
+    function startFallbackSynth() {
+      if (synthTimer || !userWantsMusic) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      synthCtx = synthCtx || new AudioCtx();
+      if (synthCtx.state === "suspended") synthCtx.resume();
+
+      const chords = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+      let step = 0;
+
+      const playChord = () => {
+        if (!userWantsMusic || !synthCtx) return;
+        const now = synthCtx.currentTime;
+        const notes = chords[step % chords.length];
+        step++;
+        notes.forEach((freq, i) => {
+          const osc = synthCtx.createOscillator();
+          const gain = synthCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.028, now + i * 0.08 + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.7);
+          osc.connect(gain);
+          gain.connect(synthCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + 2.8);
+        });
+      };
+
+      playChord();
+      synthTimer = setInterval(playChord, 2800);
+      isAudioActive = true;
+    }
+
+    function stopFallbackSynth() {
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function setAudioUI(on) {
+      audioToggleBtn.classList.toggle("playing", on);
+      audioLabel.textContent = on ? "Music: On" : "Music: Off";
+    }
+
+    function ensureAudioStarted() {
+      if (!userWantsMusic || isAudioActive) return;
+      bgAudio.volume = 0.45;
+      const playPromise = bgAudio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            isAudioActive = true;
+            setAudioUI(true);
+          })
+          .catch(() => {});
+      }
+    }
+
+    window.addEventListener("load", ensureAudioStarted);
+
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
+      document.addEventListener(evt, (e) => {
+        if (e.target.closest("#audio-toggle")) return;
+        if (userWantsMusic && !isAudioActive) {
+          bgAudio.volume = 0.45;
+          bgAudio.play()
+            .then(() => {
+              isAudioActive = true;
+              setAudioUI(true);
+            })
+            .catch(() => {
+              startFallbackSynth();
+              setAudioUI(true);
+            });
+        }
+      }, { passive: true });
+    });
+
+    audioToggleBtn.addEventListener("click", () => {
+      if (userWantsMusic) {
+        userWantsMusic = false;
+        isAudioActive = false;
+        bgAudio.pause();
+        stopFallbackSynth();
+        setAudioUI(false);
+      } else {
+        userWantsMusic = true;
+        setAudioUI(true);
+        bgAudio.volume = 0.45;
+        bgAudio.play()
+          .then(() => {
+            isAudioActive = true;
+          })
+          .catch(() => {
+            startFallbackSynth();
+          });
+      }
+    });
+
+    /* =====================================================================
+       9. AMBIENT HEARTS & CONFETTI
+    ===================================================================== */
+    const heartsWrap = document.getElementById("ambient-hearts");
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.textContent = "♥";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 9 + Math.random() * 10 + "s";
+      s.style.animationDelay = Math.random() * 8 + "s";
+      s.style.fontSize = 10 + Math.random() * 10 + "px";
+      heartsWrap.appendChild(s);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#FF789A", "#FFA3BA", "#E5B263", "#FFF7EE", "#C084FC"];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+        y: canvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -11 - 4,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12,
+        life: 1
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vRot;
+          p.life -= 0.012;
+          ctx.save();
+          ctx.globalAlpha = Math.max(p.life, 0);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (alive) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
