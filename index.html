@@ -414,10 +414,10 @@
       <!-- STEP 1 -->
       <section class="step active" id="step-ask" data-step="1">
         <div class="hero-illus">
-          <img class="mascot-gif" src="https://media.tenor.com/zjBDhwhblFMAAAAj/pinching-cheeks-bubu-angry.gif" alt="Bubu Dudu Ask" />
+          <img class="mascot-gif" src="https://media1.tenor.com/m/U96Na-XHT3AAAAAC/bubu-dudu.gif" alt="Bubu Dudu Ask" />
         </div>
         <h1 class="serif-heading">Will you go out with me, Cincinna?</h1>
-        <p class="sub-copy">Minggu, 13 Desember 2026 ke Mall Kelapa Gading.<br />Jawab ya nengg 😌</p>
+        <p class="sub-copy">Aku mau bayar utang sour sally, Minggu, 13 Desember 2026 ke MKG 😌</p>
         <div class="btn-row" id="ask-btn-row">
           <button class="btn-yes" id="btn-yes" type="button">Yes!</button>
           <button class="btn-no" id="btn-no" type="button">No</button>
@@ -437,7 +437,7 @@
       <section class="step" id="step-time" data-step="3">
         <span class="date-pill-fixed">📅 Minggu, 13 Desember 2026</span>
         <h2 class="serif-heading">Enaknya jam berapa?</h2>
-        <p class="sub-copy">Plannya aku ke kost kamu sekalian nitip tas gym, abis itu kita naik Taxii, mau aku sampe sana jam berapa?—biar kamu punya spare waktu siap-siap</p>
+        <p class="sub-copy">Rencananya aku ke kost kamu dulu nitip barangg sama motor mau aku sampe sana jam berapa?—biar kamu punya spare waktu siap-siap</p>
         <div class="grid-2" id="time-options">
           <button class="opt-card center" data-time="11:00" type="button">
             <span class="opt-emoji">☀️</span><span class="opt-title">11:00 WIB</span><span class="opt-sub">Mulai siang</span>
@@ -527,15 +527,15 @@
 
       <!-- STEP 8 -->
       <section class="step" id="step-finale" data-step="8">
-        <h2 class="serif-heading" style="margin-bottom: 16px;">It's a date!</h2>
+        <h2 class="serif-heading" style="margin-bottom: 16px;">It's a yes!</h2>
         <div class="date-pass">
           <div class="pass-left">
-            <img class="pass-gif" src="https://media.tenor.com/D6HDHJLAqb4AAAAj/dudu-bubu-dudu.gif" alt="Bubu Dudu Date Pass" />
+            <img class="pass-gif" src="https://media1.tenor.com/m/IFAObJVF4tEAAAAC/bubu-dudu.gif" alt="Bubu Dudu Date Pass" />
             <span class="admit-label">ADMIT TWO</span>
           </div>
           <div class="pass-right">
             <div class="pass-header">DATE PASS • MKG 131226</div>
-            <div class="pass-row"><span class="pass-key">WHO</span><span class="pass-val">Erdef &amp; Ecin</span></div>
+            <div class="pass-row"><span class="pass-key">WHO</span><span class="pass-val">Elsyn Nabiluy</span></div>
             <div class="pass-row"><span class="pass-key">WHEN</span><span class="pass-val">Minggu, 13 Des 2026</span></div>
             <div class="pass-row"><span class="pass-key">TIME</span><span class="pass-val" id="pass-time">—</span></div>
             <div class="pass-row"><span class="pass-key">WHERE</span><span class="pass-val">Gafoy &amp; MKG</span></div>
@@ -596,20 +596,18 @@
 
   <script>
     /* =====================================================================
-       KONFIGURASI MUDAH — ISI FOTO FLOATING DI SINI!
+       KONFIGURASI MUDAH
     ===================================================================== */
     const CONFIG = {
       WEB3FORMS_ACCESS_KEY: "d6375a27-95a3-40a5-a14e-d41f416c8a92",
       EVENT_YEAR: 2026,
       EVENT_MONTH: 12,
       EVENT_DAY: 13,
-
-      // Masukkan nama file foto di GitHub (misal "foto1.jpg") atau link Catbox di sini:
       FLOATING_PHOTOS: [
-         "foto1.jpg",
-         "foto2.jpg",
-         "foto3.jpg",
-         "foto4.jpg"
+        "foto1.jpg",
+        "foto2.jpg",
+        "foto3.jpg",
+        "foto4.jpg"
       ]
     };
 
@@ -871,8 +869,8 @@
           body: JSON.stringify({
             access_key: CONFIG.WEB3FORMS_ACCESS_KEY,
             subject: "Date Confirmed! Pilihan Cincinna (13 Des 2026)",
-            from_name: "Date Invite — Erdef & Ecin",
-            Pasangan: "Erdef & Ecin",
+            from_name: "Date Invite — Elsyn Nabiluy",
+            Pasangan: "Elsyn Nabiluy",
             Tanggal: "Minggu, 13 Desember 2026",
             Jam_Mulai: state.startTime + " WIB – Selesai",
             Preferensi_Kuah: state.brothPref || "-",
@@ -914,7 +912,7 @@
       document.getElementById("btn-apple-ics").onclick = () => {
         const toUtc = m => { const u = m - 420, d = u < 0 ? 12 : 13, n = ((u % 1440) + 1440) % 1440; return `202612${pad2(d)}T${pad2(Math.floor(n / 60))}${pad2(n % 60)}00Z`; };
         const esc = t => t.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ErdefEcin//DateInvite//ID", "BEGIN:VEVENT", "UID:date-13122026-erdef-ecin@mkg", `DTSTAMP:${toUtc(startMins)}`, `DTSTART:${toUtc(startMins)}`, `DTEND:${toUtc(safeEnd)}`, `SUMMARY:${esc(title)}`, `LOCATION:${esc(location)}`, `DESCRIPTION:${esc(details)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ElsynNabiluy//DateInvite//ID", "BEGIN:VEVENT", "UID:date-13122026-elsyn-nabiluy@mkg", `DTSTAMP:${toUtc(startMins)}`, `DTSTART:${toUtc(startMins)}`, `DTEND:${toUtc(safeEnd)}`, `SUMMARY:${esc(title)}`, `LOCATION:${esc(location)}`, `DESCRIPTION:${esc(details)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
         const link = document.createElement("a");
         link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
         link.download = "Main-ke-Gading-13Dec2026.ics";
@@ -998,7 +996,7 @@
     }
 
     if (CONFIG.FLOATING_PHOTOS.length > 0) {
-      const slots = [4, 15, 76, 86, 9, 81]; // Fokus di sisi kiri & kanan agar terlihat jelas di samping kartu
+      const slots = [4, 15, 76, 86, 9, 81];
       const totalPhotos = Math.max(CONFIG.FLOATING_PHOTOS.length, 6);
       for (let i = 0; i < totalPhotos; i++) {
         const src = CONFIG.FLOATING_PHOTOS[i % CONFIG.FLOATING_PHOTOS.length];
