@@ -596,7 +596,7 @@
 
   <script>
     /* =====================================================================
-       KONFIGURASI MUDAH
+       KONFIGURASI MUDAH (6 FOTO FLOATING AKTIF)
     ===================================================================== */
     const CONFIG = {
       WEB3FORMS_ACCESS_KEY: "d6375a27-95a3-40a5-a14e-d41f416c8a92",
@@ -607,8 +607,8 @@
         "foto1.jpg",
         "foto2.jpg",
         "foto3.jpg",
-        "foto4.jpg"
-        "foto5.jpg"
+        "foto4.jpg",
+        "foto5.jpg",
         "foto6.jpg"
       ]
     };
@@ -999,9 +999,9 @@
 
     if (CONFIG.FLOATING_PHOTOS.length > 0) {
       const slots = [4, 15, 76, 86, 9, 81];
-      const totalPhotos = Math.max(CONFIG.FLOATING_PHOTOS.length, 6);
+      const totalPhotos = CONFIG.FLOATING_PHOTOS.length;
       for (let i = 0; i < totalPhotos; i++) {
-        const src = CONFIG.FLOATING_PHOTOS[i % CONFIG.FLOATING_PHOTOS.length];
+        const src = CONFIG.FLOATING_PHOTOS[i];
         const wrap = document.createElement("div");
         wrap.className = "floating-photo";
         const size = 64 + Math.floor(Math.random() * 24);
